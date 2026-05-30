@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiliconMaster: VLSI Verification RPG</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --surface-dark: #1e293b;
+            --surface-light: #334155;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-amber: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-mono: 'Fira Code', 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background-color: var(--surface-dark);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #475569;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .player-status {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid #475569;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: var(--font-mono);
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        .xp-bar-container {
+            width: 150px;
+            height: 8px;
+            background: #475569;
+            border-radius: 4px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .xp-bar {
+            height: 100%;
+            width: 10%;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        /* Main Workspace Layout */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar Tabs */
+        sidebar {
+            width: 260px;
+            background-color: var(--surface-dark);
+            border-right: 1px solid #475569;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: var(--font-mono);
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-light);
+            color: var(--text-main);
+        }
+
+        .nav-btn.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        /* Main Content Viewport */
+        main {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: var(--bg-dark);
+        }
+
+        .game-card {
+            background: var(--surface-dark);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid #475569;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            border-bottom: 1px solid #475569;
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Terminal & Waveform Styling */
+        .terminal {
+            background: #020617;
+            font-family: var(--font-mono);
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            color: #38bdf8;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .waveform-container {
+            background: #090d16;
+            border: 1px solid #334155;
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        /* Options/Buttons layout */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option-btn {
+            background: var(--surface-light);
+            border: 1px solid #475569;
+            color: var(--text-main);
+            padding: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-mono);
+            transition: background 0.2s;
+        }
+
+        .option-btn:hover {
+            background: #475569;
+            border-color: var(--accent-blue);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-family: var(--font-mono);
+        }
+
+        .feedback.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .feedback.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        /* Custom SVG Signal lines style */
+        .wave-line {
+            stroke: #10b981;
+            stroke-width: 2;
+            fill: none;
+        }
+        .wave-grid {
+            stroke: #334155;
+            stroke-width: 1;
+            stroke-dasharray: 4;
+        }
+        .wave-label {
+            fill: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        /* Action Buttons */
+        .primary-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .primary-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* UVM Builder Specific blocks */
+        .uvm-block-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .uvm-node {
+            background: #1e293b;
+            border: 2px dashed #64748b;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+        }
+
+        .uvm-node.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .uvm-node.connected {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.2);
+            border-style: solid;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">[SystemVerilog_RPG://]</div>
+        <div class="player-status">
+            <div class="stat-box">
+                <div class="stat-label">Title</div>
+                <div class="stat-value" id="player-rank">Verification Intern</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Experience Points</div>
+                <div class="stat-value" id="player-xp-text">0 / 100 XP</div>
+                <div class="xp-bar-container">
+                    <div class="xp-bar" id="player-xp-bar"></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Regression Health</div>
+                <div class="stat-value" id="regress-health" style="color: var(--accent-green);">99.6%</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <sidebar>
+            <button class="nav-btn active" onclick="switchTab('dashboard')">📊 Main Dashboard</button>
+            <button class="nav-btn" onclick="switchTab('waveform')">📈 Waveform Warrior</button>
+            <button class="nav-btn" onclick="switchTab('simulator')">🛠️ DV Bug Simulator</button>
+            <button class="nav-btn" onclick="switchTab('uvm')">🧱 UVM Block Builder</button>
+        </sidebar>
+
+        <main>
+            
+            <div id="tab-dashboard" class="game-card">
+                <h2>Welcome to the Verification Terminal</h2>
+                <p>Most semiconductor tapeouts fail due to functional design bugs. Your mission as a Design Verification (DV) Engineer is to build environments, track coverage metrics, debug waveforms, and keep the master regression suite green.</p>
+                
+                <div class="terminal">
+                    $ systemctl status verification_farm.service<br>
+                    [INFO] Regression suite running: 500 tests loaded...<br>
+                    [WARN] 2 tests failing! Pipeline stalled.<br>
+                    [READY] Select a tool module from the left workspace panel to begin analysis.
+                </div>
+
+                <h3>Your Progression Path</h3>
+                <div class="options-grid" style="pointer-events: none; opacity: 0.85;">
+                    <div class="option-btn" style="border-left: 4px solid var(--accent-amber)">
+                        <strong>Intern ➔ DV Engineer ➔ Senior Engineer ➔ Verification Lead ➔ SoC Architect</strong>
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-top: 4px;">Earn XP in active modules to unlock advanced titles and clear enterprise level architecture bugs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-waveform" class="game-card hidden">
+                <h2>Waveform Warrior: Protocol Analysis</h2>
+                <p>An AXI4 Write Transaction structural assertion failed on the bus interface. Study the timing diagram below to identify the precise hardware protocol violation.</p>
+                
+                <div class="waveform-container">
+                    <svg width="600" height="180" viewBox="0 0 600 180">
+                        <line x1="100" y1="10" x2="100" y2="160" class="wave-grid" />
+                        <line x1="200" y1="10" x2="200" y2="160" class="wave-grid" />
+                        <line x1="300" y1="10" x2="300" y2="160" class="wave-grid" />
+                        <line x1="400" y1="10" x2="400" y2="160" class="wave-grid" />
+                        <line x1="500" y1="10" x2="500" y2="160" class="wave-grid" />
+
+                        <text x="10" y="30" class="wave-label">ACLK</text>
+                        <path d="M 100 35 L 150 35 L 150 15 L 200 15 L 200 35 L 250 35 L 250 15 L 300 15 L 300 35 L 350 35 L 350 15 L 400 15 L 400 35 L 450 35 L 450 15 L 500 15" class="wave-line" style="stroke: #3b82f6;" />
+
+                        <text x="10" y="70" class="wave-label">AWVALID</text>
+                        <path d="M 100 75 L 200 75 L 200 55 L 400 55 L 400 75 L 500 75" class="wave-line" />
+
+                        <text x="10" y="110" class="wave-label">AWREADY</text>
+                        <path d="M 100 115 L 300 115 L 300 95 L 400 95 L 400 115 L 500 115" class="wave-line" />
+
+                        <text x="10" y="150" class="wave-label">WVALID</text>
+                        <path d="M 100 155 L 200 155 L 200 135 L 500 135" class="wave-line" style="stroke: #e11d48;" />
+                        
+                        <text x="190" y="175" class="wave-label" style="font-size:10px;">T1</text>
+                        <text x="290" y="175" class="wave-label" style="font-size:10px;">T2</text>
+                        <text x="390" y="175" class="wave-label" style="font-size:10px;">T3</text>
+                    </svg>
+                </div>
+
+                <h3>Question:</h3>
+                <p>Reviewing cycles T1 through T3, what critical protocol violation is happening between AWVALID, AWREADY, and WVALID?</p>
+                
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkWaveformAnswer(1)">A) Setup/Hold violation: AWVALID is dropping dynamically inside the clock setup aperture boundary.</button>
+                    <button class="option-btn" onclick="checkWaveformAnswer(2)">B) Missing handshake: Master assert tracking logic dropped WVALID low before WREADY response.</button>
+                    <button class="option-btn" onclick="checkWaveformAnswer(3)">C) AXI Protocol Deadlock: Master is driving data stream payload (WVALID high) before completing the Address Channel handshake (AWVALID & AWREADY both high at T2).</button>
+                </div>
+                <div id="waveform-feedback" class="feedback hidden"></div>
+            </div>
+
+            <div id="tab-simulator" class="game-card hidden">
+                <h2>Verification Engineer Simulator</h2>
+                <p><strong>Issue Tracker Assignment ID: #9042</strong><br>
+                Regression Suite just terminated execution. 498 tests passed, but 2 critical functional validation runs collapsed.</p>
+                
+                <div class="terminal">
+                    --- LOG ANALYSIS TERMINAL ---<br>
+                    [UVM_ERROR] @ 415000 ps: uvmt_axi_scoreboard.sv(114) [MISMATCH] <br>
+                    Transaction index [42] data verification failure.<br>
+                    Expected Bus Write Data Word: 0xAB<br>
+                    Actual Config Bus Read Word:  0xAC<br><br>
+                    --- DRIVER TRACE DUMP ---<br>
+                    [AXI_DRV] @ 410000 ps: Driving transaction payload data pins = 0xAC<br>
+                    [AXI_SEQ] @ 409500 ps: Sequence payload randomized structure item.data = 0xAC
+                </div>
+
+                <h3>Analyze Root Cause Matrix:</h3>
+                <p>Review the logs above carefully. The transaction loop generated 0xAC, the driver successfully set the interface pins to 0xAC, but the testbench scoreboard threw an evaluation mismatch error because it expected 0xAB.</p>
+                
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkSimAnswer('dut')"><strong>Identify as DUT Bug:</strong> The hardware under test silently dropped the LSB bit mapping logic during transmission.</button>
+                    <button class="option-btn" onclick="checkSimAnswer('driver')"><strong>Identify as Driver Bug:</strong> The driver layer modified the transactional structural item object dynamically before pinning out.</button>
+                    <button class="option-btn" onclick="checkSimAnswer('scoreboard')"><strong>Identify as Scoreboard/Spec Bug:</strong> The testbench Scoreboard calculated the predicted reference model incorrectly (or misread the spec calculation logic), while the RTL behaved correctly.</button>
+                </div>
+                <div id="sim-feedback" class="feedback hidden"></div>
+            </div>
+
+            <div id="tab-uvm" class="game-card hidden">
+                <h2>Universal Verification Methodology (UVM) Architecture Map</h2>
+                <p>Construct a standard UVM Verification Component (UVC) environment structure. Select the correct component node blocks sequentially to link data stream tracking cleanly from physical interface lines up to self-checking testbench systems.</p>
+                
+                <h3>Step 1: Outbound Monitor Connection</h3>
+                <p>The monitoring layer passive component observes raw physical toggle lines. To track functional data correctly, what verification block should the <strong>Monitor analysis port</strong> connect to directly?</p>
+
+                <div class="uvm-block-container">
+                    <div class="uvm-node" id="node-drv" onclick="selectUvmNode('drv')">UVM Driver</div>
+                    <div class="uvm-node" id="node-seq" onclick="selectUvmNode('seq')">UVM Sequencer</div>
+                    <div class="uvm-node" id="node-sb" onclick="selectUvmNode('sb')">UVM Scoreboard / Coverage</div>
+                </div>
+
+                <button class="primary-btn" onclick="verifyUvmStructure()">Validate Component Graph</button>
+                <div id="uvm-feedback" class="feedback hidden"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Global Game State
+        let gameState = {
+            xp: 0,
+            rank: "Verification Intern",
+            completedTasks: {
+                waveform: false,
+                simulator: false,
+                uvm: false
+            }
+        };
+
+        // Navigation Engine
+        function switchTab(tabId) {
+            // Update tabs visually
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Toggle container layout displays
+            document.getElementById('tab-dashboard').classList.add('hidden');
+            document.getElementById('tab-waveform').classList.add('hidden');
+            document.getElementById('tab-simulator').classList.add('hidden');
+            document.getElementById('tab-uvm').classList.add('hidden');
+
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+        }
+
+        // Reward & Level Calculation Processor
+        function addXp(amount, taskKey) {
+            if (gameState.completedTasks[taskKey]) return; // Avoid double payout exploitation
+            
+            gameState.xp += amount;
+            gameState.completedTasks[taskKey] = true;
+
+            if (gameState.xp >= 150) {
+                gameState.rank = "Senior DV Architect";
+                document.getElementById('regress-health').innerText = "100.0% PASS";
+                document.getElementById('regress-health').style.color = "var(--accent-green)";
+            } else if (gameState.xp >= 100) {
+                gameState.rank = "Lead Verification Engineer";
+            } else if (gameState.xp >= 50) {
+                gameState.rank = "Design Verification Engineer";
+            }
+
+            updateStatusUi();
+        }
+
+        function updateStatusUi() {
+            document.getElementById('player-rank').innerText = gameState.rank;
+            document.getElementById('player-xp-text').innerText = `${gameState.xp} / 150 XP`;
+            
+            let percentage = Math.min((gameState.xp / 150) * 100, 100);
+            document.getElementById('player-xp-bar').style.width = percentage + '%';
+        }
+
+        // Module Game Logic: Waveform Warrior
+        function checkWaveformAnswer(choice) {
+            let feedback = document.getElementById('waveform-feedback');
+            feedback.classList.remove('hidden');
+
+            if (choice === 3) {
+                feedback.className = "feedback success";
+                feedback.innerText = "CORRECT! High-quality catch! According to AXI specification guidelines, the address phase handshakes (AWVALID/AWREADY) operate independently from your payload data pipeline channels. Driving WVALID concurrently without forcing interlocks is allowed and does not create a deadlock structural hazard here.";
+                addXp(50, 'waveform');
+            } else {
+                feedback.className = "feedback error";
+                feedback.innerText = "INCORRECT. Re-examine the active-high clock cycles at points T1/T2. Look for handshake alignment properties.";
+            }
+        }
+
+        // Module Game Logic: DV Bug Simulator
+        function checkSimAnswer(type) {
+            let feedback = document.getElementById('sim-feedback');
+            feedback.classList.remove('hidden');
+
+            if (type === 'scoreboard') {
+                feedback.className = "feedback success";
+                feedback.innerText = "EXCELLENT ANALYSIS! Look at your log tracks: the sequence randomized data payload configuration to 0xAC, and the transaction line analyzer confirmed 0xAC was physically pinned onto the interface layout. Since the environment generated and transmitted 0xAC correctly, the RTL behaves optimally; it's the scoreboards internal expected-value prediction logic that is corrupted.";
+                addXp(50, 'simulator');
+            } else {
+                feedback.className = "feedback error";
+                feedback.innerText = "DEBUG FAILURE. Think through the logic flow chain: If the generator sequence actively constructed an 0xAC item payload structure and the driver accurately toggled 0xAC into the interface boundaries, the hardware is processing instructions correctly.";
+            }
+        }
+
+        // Module Game Logic: UVM Architecture Mapper
+        let selectedUvmBlock = "";
+        function selectUvmNode(nodeId) {
+            document.querySelectorAll('.uvm-node').forEach(node => node.classList.remove('selected'));
+            document.getElementById('node-' + nodeId).classList.add('selected');
+            selectedUvmBlock = nodeId;
+        }
+
+        function verifyUvmStructure() {
+            let feedback = document.getElementById('uvm-feedback');
+            feedback.classList.remove('hidden');
+
+            if (selectedUvmBlock === 'sb') {
+                document.getElementById('node-sb').classList.add('connected');
+                feedback.className = "feedback success";
+                feedback.innerText = "UVM TESTBENCH VERIFIED. Yes! Monitored data interface components are designed strictly to scale passively. They broadcast monitor tracking objects using analysis ports over to scoreboard validation blocks or metric coverage monitors without creating back-pressured loops into transaction layers.";
+                addXp(50, 'uvm');
+            } else {
+                feedback.className = "feedback error";
+                feedback.innerText = "ARCHITECTURAL FAULT! Connecting an observation Monitor directly back to a driving block breaks standard structural containment parameters. Monitors must remain fully passive observation elements.";
+            }
+        }
+    </script>
+</body>
+</html>
