@@ -3,2713 +3,2077 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiliconVerse: The Verification Odyssey</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>UVM Kingdom ⚔️ — VLSI Verification Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=MedievalSharp&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --neon-blue: #00d4ff;
-    --neon-purple: #b400ff;
-    --neon-cyan: #00fff7;
-    --neon-pink: #ff00aa;
-    --neon-green: #00ff88;
-    --dark-bg: #030610;
-    --card-bg: rgba(10,20,50,0.7);
-    --glass: rgba(0,212,255,0.05);
-    --text-primary: #e8f4ff;
-    --text-muted: #7a9fcc;
-    --border-glow: rgba(0,212,255,0.3);
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --gold-dark: #B8860B;
+    --crimson: #8B0000;
+    --crimson-light: #DC143C;
+    --midnight: #0A0A1A;
+    --deep: #0D0D2B;
+    --navy: #1A1A3E;
+    --parchment: #F5E6C8;
+    --parchment2: #EDD9A3;
+    --ink: #2C1810;
+    --silver: #C0C0C0;
+    --silver-light: #E8E8E8;
+    --emerald: #1a6b3a;
+    --emerald-light: #2ECC71;
+    --sapphire: #1a3a6b;
+    --sapphire-light: #3498DB;
+    --purple: #4B0082;
+    --purple-light: #9B59B6;
+    --flame: #FF4500;
+    --shadow: rgba(0,0,0,0.7);
   }
 
-  * { margin:0; padding:0; box-sizing:border-box; }
-
-  html { scroll-behavior: smooth; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: var(--dark-bg);
-    color: var(--text-primary);
-    font-family: 'Rajdhani', sans-serif;
+    background: var(--midnight);
+    color: var(--parchment);
+    font-family: 'Crimson Pro', Georgia, serif;
+    min-height: 100vh;
     overflow-x: hidden;
-    cursor: none;
   }
 
-  /* CUSTOM CURSOR */
-  #cursor {
-    width: 20px; height: 20px;
-    border: 2px solid var(--neon-blue);
-    border-radius: 50%;
+  /* ===== STARFIELD BG ===== */
+  #starfield {
     position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%,-50%);
-    transition: all 0.1s ease;
-    box-shadow: 0 0 10px var(--neon-blue), inset 0 0 5px rgba(0,212,255,0.3);
-  }
-  #cursor-dot {
-    width: 4px; height: 4px;
-    background: var(--neon-cyan);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%,-50%);
-  }
-
-  /* ANIMATED CIRCUIT BACKGROUND */
-  #circuit-bg {
-    position: fixed;
-    top:0; left:0; right:0; bottom:0;
     z-index: 0;
-    overflow: hidden;
-  }
-  #circuit-bg canvas { display:block; }
-
-  /* SCANLINES */
-  body::after {
-    content:'';
-    position: fixed;
-    top:0; left:0; right:0; bottom:0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,0.07) 2px,
-      rgba(0,0,0,0.07) 4px
-    );
-    pointer-events: none;
-    z-index: 1;
   }
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left:0; right:0;
-    z-index: 1000;
-    padding: 12px 40px;
+  /* ===== SCREENS ===== */
+  .screen { display: none; position: relative; z-index: 1; min-height: 100vh; }
+  .screen.active { display: block; }
+
+  /* ===== TITLE SCREEN ===== */
+  #title-screen {
+    background: radial-gradient(ellipse at center top, #1a0a3e 0%, #0a0a1a 60%);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    background: rgba(3,6,16,0.9);
-    border-bottom: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
+    justify-content: flex-start;
+    padding: 2rem 1rem 4rem;
+    text-align: center;
   }
-  .nav-logo {
-    font-family: 'Orbitron', monospace;
+  #title-screen.active { display: flex; }
+
+  .title-castle {
+    font-size: clamp(3rem, 8vw, 7rem);
+    margin-bottom: 0.5rem;
+    animation: castleFloat 4s ease-in-out infinite;
+  }
+  @keyframes castleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .game-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.5rem, 7vw, 6rem);
     font-weight: 900;
-    font-size: 1.1rem;
-    letter-spacing: 2px;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    background: linear-gradient(180deg, #FFE566 0%, #FFD700 40%, #FFA500 70%, #FF6B00 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(255,200,0,0.5));
+    line-height: 1.1;
   }
-  .nav-logo span { color: var(--neon-cyan); -webkit-text-fill-color: var(--neon-cyan); }
-  .nav-links { display:flex; gap:30px; list-style:none; }
-  .nav-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-family: 'Rajdhani';
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: all 0.3s;
-    position: relative;
-  }
-  .nav-links a::after {
-    content:'';
-    position: absolute;
-    bottom:-4px; left:0;
-    width:0; height:1px;
-    background: var(--neon-blue);
-    transition: width 0.3s;
-    box-shadow: 0 0 6px var(--neon-blue);
-  }
-  .nav-links a:hover { color: var(--neon-blue); }
-  .nav-links a:hover::after { width:100%; }
-  .nav-cta {
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    border: none;
-    color: #fff;
-    font-family: 'Orbitron';
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 10px 24px;
-    cursor: pointer;
-    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
-    position: relative;
-    transition: all 0.3s;
-  }
-  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0,212,255,0.5); }
 
-  /* XP BAR IN NAV */
-  .nav-stats {
+  .game-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2vw, 1.4rem);
+    color: var(--silver-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin: 0.5rem 0 2rem;
+    opacity: 0.85;
+  }
+
+  .title-divider {
+    width: 500px;
+    max-width: 90vw;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+  }
+
+  .title-lore {
+    max-width: 700px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--parchment2);
+    margin: 1rem auto 2.5rem;
+    font-style: italic;
+    padding: 0 1rem;
+  }
+
+  /* Character showcase */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+  @media (max-width: 700px) { .char-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 400px) { .char-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .char-card-mini {
+    background: rgba(255,215,0,0.07);
+    border: 1px solid rgba(255,215,0,0.25);
+    border-radius: 12px;
+    padding: 0.75rem 0.4rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .char-card-mini:hover {
+    background: rgba(255,215,0,0.18);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .char-card-mini .emoji { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+  .char-card-mini .name { font-family: 'Cinzel', serif; font-size: 0.55rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+  .char-card-mini .role { font-size: 0.6rem; color: var(--silver); display: block; margin-top: 0.2rem; }
+
+  /* Big btn */
+  .btn-epic {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #8B0000, #DC143C, #FF4500);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 1rem 3rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(220,20,60,0.4), inset 0 0 20px rgba(0,0,0,0.3);
+    text-decoration: none;
+    display: inline-block;
+    margin: 0.5rem;
+  }
+  .btn-epic:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 40px rgba(255,200,0,0.5), inset 0 0 20px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #DC143C, #FF4500, #FFD700);
+    color: var(--midnight);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, #1a1a3e, #2a2a5e);
+    color: var(--silver-light);
+    border: 1px solid rgba(192,192,192,0.4);
+    font-size: 1rem;
+    padding: 0.7rem 2rem;
+    box-shadow: none;
+  }
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, #2a2a5e, #3a3a7e);
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(255,215,0,0.3);
+  }
+
+  /* ===== HUD ===== */
+  #hud {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(10,10,30,0.9) 100%);
+    border-bottom: 2px solid var(--gold-dark);
+    padding: 0.5rem 1.5rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  #hud.visible { display: flex; }
+
+  .hud-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .hud-stats {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 0.25rem 0.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 0.4rem;
+    white-space: nowrap;
   }
-  .xp-bar-container {
+  .stat-pill span { color: var(--parchment); }
+
+  .hud-nav {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
   }
-  .xp-label {
-    font-family: 'Share Tech Mono';
+  .hud-btn {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
     font-size: 0.7rem;
-    color: var(--neon-green);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
-  .xp-bar {
-    width: 100px;
+  .hud-btn:hover { background: rgba(255,215,0,0.25); border-color: var(--gold); }
+
+  /* ===== GAME SCREEN ===== */
+  #game-screen {
+    padding: 5rem 1rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  #game-screen.active { display: block; }
+
+  /* ===== KINGDOM MAP ===== */
+  #map-screen {
+    padding: 5rem 1rem 2rem;
+    text-align: center;
+  }
+  #map-screen.active { display: block; }
+
+  .map-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.4));
+  }
+
+  .map-subtitle {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .kingdom-map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  @media (max-width: 700px) { .kingdom-map { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) and (min-width: 701px) { .kingdom-map { grid-template-columns: repeat(2, 1fr); } }
+
+  .realm-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(26,26,62,0.9), rgba(10,10,30,0.95));
+    border: 2px solid rgba(255,215,0,0.2);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.4s;
+    overflow: hidden;
+    text-align: left;
+  }
+  .realm-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at top left, rgba(255,215,0,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .realm-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(255,215,0,0.2);
+  }
+  .realm-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+  }
+  .realm-card.locked:hover { transform: none; box-shadow: none; border-color: rgba(255,215,0,0.2); }
+  .realm-card.completed { border-color: var(--emerald-light); }
+  .realm-card.completed::before { background: radial-gradient(ellipse at top left, rgba(46,204,113,0.1), transparent 60%); }
+
+  .realm-icon { font-size: 3rem; margin-bottom: 0.75rem; display: block; }
+  .realm-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.25rem;
+  }
+  .realm-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .realm-desc {
+    font-size: 0.9rem;
+    color: var(--parchment2);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .realm-chars {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .realm-char-tag {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    color: var(--silver);
+  }
+  .lock-icon { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; }
+  .complete-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--emerald);
+    color: #90EE90;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== LESSON SCREEN ===== */
+  #lesson-screen { padding: 5rem 1rem 4rem; }
+  #lesson-screen.active { display: block; }
+
+  .lesson-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .lesson-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .lesson-chapter {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .lesson-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .lesson-lore {
+    font-size: 1.05rem;
+    color: var(--parchment2);
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Character panel */
+  .chars-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .char-panel {
+    background: linear-gradient(135deg, rgba(26,26,62,0.95), rgba(10,10,30,0.98));
+    border: 1px solid rgba(255,215,0,0.25);
+    border-radius: 14px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .char-panel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--char-color, var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .char-panel:hover::after { transform: scaleX(1); }
+  .char-panel:hover { border-color: var(--char-color, var(--gold)); box-shadow: 0 0 20px rgba(255,215,0,0.15); }
+
+  .char-panel .icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+  .char-panel .title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .char-panel .uvm-name {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: var(--silver);
+    background: rgba(0,0,0,0.4);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    display: inline-block;
+  }
+  .char-panel .desc { font-size: 0.75rem; color: var(--parchment2); line-height: 1.5; }
+
+  /* Concept boxes */
+  .concept-section {
+    margin: 2.5rem 0;
+  }
+  .concept-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .concept-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,215,0,0.4), transparent);
+  }
+
+  .parchment-box {
+    background: linear-gradient(135deg, rgba(245,230,200,0.08), rgba(237,217,163,0.05));
+    border: 1px solid rgba(245,230,200,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+    color: var(--parchment2);
+    line-height: 1.8;
+  }
+
+  .code-scroll {
+    background: #0D1117;
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #E6EDF3;
+    overflow-x: auto;
+    margin: 1rem 0;
+    position: relative;
+  }
+  .code-scroll::before {
+    content: '⚔ UVM Scroll';
+    position: absolute;
+    top: 0.4rem; right: 0.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.1em;
+  }
+  .code-scroll .kw { color: #FF7B72; }
+  .code-scroll .cl { color: #79C0FF; }
+  .code-scroll .fn { color: #D2A8FF; }
+  .code-scroll .str { color: #A5D6FF; }
+  .code-scroll .cm { color: #8B949E; font-style: italic; }
+
+  /* TLM diagram */
+  .tlm-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+  .tlm-box {
+    background: linear-gradient(135deg, var(--box-from, #1a1a3e), var(--box-to, #0d0d2b));
+    border: 2px solid var(--box-border, rgba(255,215,0,0.4));
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    min-width: 110px;
+  }
+  .tlm-box .tlm-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.3rem; }
+  .tlm-box .tlm-name { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--gold); }
+  .tlm-box .tlm-uvm { font-family: monospace; font-size: 0.65rem; color: var(--silver); }
+  .tlm-arrow {
+    font-size: 1.8rem;
+    color: var(--gold);
+    padding: 0 0.3rem;
+    filter: drop-shadow(0 0 6px rgba(255,215,0,0.5));
+  }
+
+  /* ===== QUIZ/BATTLE SCREEN ===== */
+  #quiz-screen { padding: 5rem 1rem 4rem; }
+  #quiz-screen.active { display: block; }
+
+  .quiz-container {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  .battle-arena {
+    background: linear-gradient(135deg, rgba(139,0,0,0.15), rgba(10,10,30,0.95));
+    border: 2px solid rgba(220,20,60,0.4);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .battle-arena::before {
+    content: '⚔️';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.05;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .monster-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .monster-card {
+    text-align: center;
+  }
+  .monster-icon { font-size: 4rem; display: block; animation: monsterBob 2s ease-in-out infinite; }
+  @keyframes monsterBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(-3deg); }
+    75% { transform: translateY(-4px) rotate(3deg); }
+  }
+  .monster-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--crimson-light);
+    margin-top: 0.5rem;
+  }
+  .monster-hp-bar {
+    width: 150px;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin: 0.5rem auto 0;
+    overflow: hidden;
+  }
+  .monster-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #DC143C, #FF4500);
+    border-radius: 4px;
+    transition: width 0.5s;
+  }
+
+  .vs-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.6));
+  }
+
+  .hero-display { text-align: center; }
+  .hero-icon { font-size: 4rem; display: block; animation: heroBob 2s ease-in-out infinite reverse; }
+
+  .question-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--parchment);
+    text-align: center;
+    line-height: 1.6;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255,215,0,0.15);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .option-btn {
+    background: linear-gradient(135deg, rgba(26,26,62,0.9), rgba(10,10,30,0.95));
+    border: 2px solid rgba(255,215,0,0.25);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: var(--parchment);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(26,26,62,0.9));
+    transform: translateX(4px);
+  }
+  .option-btn.correct { border-color: var(--emerald-light); background: rgba(46,204,113,0.15); color: #90EE90; }
+  .option-btn.wrong { border-color: var(--crimson-light); background: rgba(220,20,60,0.15); color: #FFB6B6; }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+    display: none;
+    color: var(--parchment2);
+    font-style: italic;
+    border-left: 3px solid var(--feedback-color, var(--gold));
+  }
+  .feedback-box.visible { display: block; }
+
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .progress-bar {
+    flex: 1;
     height: 6px;
     background: rgba(255,255,255,0.1);
     border-radius: 3px;
     overflow: hidden;
   }
-  .xp-fill {
+  .progress-fill {
     height: 100%;
-    width: 35%;
-    background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
     border-radius: 3px;
-    box-shadow: 0 0 8px var(--neon-green);
-    animation: xp-pulse 2s ease-in-out infinite;
+    transition: width 0.4s;
   }
-  @keyframes xp-pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
 
-  /* HERO SECTION */
-  #hero {
+  /* ===== CODEX SCREEN ===== */
+  #codex-screen { padding: 5rem 1rem 4rem; }
+  #codex-screen.active { display: block; }
+
+  .codex-container { max-width: 1000px; margin: 0 auto; }
+
+  .codex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .codex-card {
+    background: linear-gradient(135deg, rgba(26,26,62,0.95), rgba(10,10,30,0.98));
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s;
     position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    padding: 100px 40px 60px;
     overflow: hidden;
   }
-
-  .hero-content {
-    text-align: center;
-    max-width: 900px;
-    position: relative;
-    z-index: 2;
+  .codex-card:hover {
+    border-color: var(--char-color, var(--gold));
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0,212,255,0.1);
-    border: 1px solid var(--border-glow);
-    padding: 6px 18px;
-    border-radius: 20px;
-    font-family: 'Share Tech Mono';
-    font-size: 0.75rem;
-    color: var(--neon-cyan);
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    animation: fadeInDown 0.8s ease both;
-  }
-  .hero-badge::before {
-    content:'';
-    width: 6px; height: 6px;
-    background: var(--neon-green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--neon-green);
-    animation: blink 1.5s ease infinite;
-  }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-
-  .hero-title {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 10px;
-    animation: fadeInUp 0.8s ease 0.2s both;
-  }
-  .hero-title .line1 {
-    background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 50%, var(--neon-purple) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: block;
-  }
-  .hero-title .line2 {
-    font-size: clamp(1rem, 2.5vw, 1.6rem);
-    font-weight: 400;
-    color: var(--neon-cyan);
-    -webkit-text-fill-color: var(--neon-cyan);
-    letter-spacing: 6px;
-    display: block;
-    margin-top: 8px;
-  }
-
-  .hero-desc {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    line-height: 1.7;
-    margin: 24px auto;
-    max-width: 650px;
-    animation: fadeInUp 0.8s ease 0.4s both;
-  }
-
-  .hero-buttons {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 32px;
-    animation: fadeInUp 0.8s ease 0.6s both;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    border: none;
-    color: #fff;
-    font-family: 'Orbitron';
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 14px 36px;
-    cursor: pointer;
-    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    transition: all 0.3s;
-    position: relative;
-    text-transform: uppercase;
-  }
-  .btn-primary::before {
-    content:'';
-    position:absolute; inset:-1px;
-    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
-    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    z-index:-1;
-    opacity:0;
-    transition: opacity 0.3s;
-  }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,212,255,0.4); }
-  .btn-primary:hover::before { opacity:1; }
-
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border-glow);
-    color: var(--neon-blue);
-    font-family: 'Orbitron';
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 14px 36px;
-    cursor: pointer;
-    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    transition: all 0.3s;
-    text-transform: uppercase;
-  }
-  .btn-secondary:hover {
-    background: rgba(0,212,255,0.1);
-    border-color: var(--neon-blue);
-    box-shadow: 0 0 20px rgba(0,212,255,0.2);
-    transform: translateY(-3px);
-  }
-
-  /* FLOATING CHARACTERS */
-  .characters-row {
-    display: flex;
-    justify-content: center;
-    gap: 60px;
-    margin-top: 60px;
-    animation: fadeInUp 0.8s ease 0.8s both;
-  }
-
-  .character-card {
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.4s;
-  }
-  .character-card:hover { transform: translateY(-15px) scale(1.05); }
-
-  .char-avatar {
-    width: 120px;
-    height: 140px;
-    position: relative;
-    margin: 0 auto 16px;
-  }
-
-  /* ARYA - AI MENTOR */
-  .char-arya .char-body {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  .char-arya .hologram-ring {
+  .codex-card .card-glow {
     position: absolute;
-    width: 130px;
-    height: 130px;
-    border: 2px solid var(--neon-blue);
+    top: -20px; right: -20px;
+    width: 100px; height: 100px;
     border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    box-shadow: 0 0 20px var(--neon-blue), inset 0 0 20px rgba(0,212,255,0.1);
-    animation: rotate 4s linear infinite;
+    background: var(--char-color, var(--gold));
+    opacity: 0.05;
+    filter: blur(20px);
   }
-  .char-arya .hologram-ring2 {
-    position: absolute;
-    width: 110px;
-    height: 110px;
-    border: 1px solid var(--neon-purple);
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    box-shadow: 0 0 10px var(--neon-purple);
-    animation: rotate 3s linear infinite reverse;
-  }
-
-  .human-figure {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 70px;
-    height: 90px;
-  }
-
-  /* ARYA SVG HUMAN */
-  .arya-svg {
-    width: 70px;
-    height: 90px;
-    filter: drop-shadow(0 0 8px var(--neon-blue));
-    animation: float 3s ease-in-out infinite;
-  }
-
-  /* BUGZILLA */
-  .bugzilla-svg {
-    width: 80px;
-    height: 90px;
-    filter: drop-shadow(0 0 8px #ff4400);
-    animation: bugshake 2s ease-in-out infinite;
-  }
-
-  /* CHIP MASTER */
-  .chipmaster-svg {
-    width: 75px;
-    height: 90px;
-    filter: drop-shadow(0 0 8px var(--neon-purple));
-    animation: float 3.5s ease-in-out infinite 0.5s;
-  }
-
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-  @keyframes bugshake {
-    0%,100%{transform:translateX(0) rotate(0)}
-    20%{transform:translateX(-3px) rotate(-2deg)}
-    40%{transform:translateX(3px) rotate(2deg)}
-    60%{transform:translateX(-2px) rotate(-1deg)}
-    80%{transform:translateX(2px) rotate(1deg)}
-  }
-  @keyframes rotate { from{transform:translate(-50%,-50%) rotate(0deg)} to{transform:translate(-50%,-50%) rotate(360deg)} }
-
-  .char-name {
-    font-family: 'Orbitron';
+  .codex-icon { font-size: 3rem; margin-bottom: 0.75rem; display: block; }
+  .codex-title { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 0.25rem; }
+  .codex-uvm { font-family: monospace; font-size: 0.75rem; color: var(--silver); background: rgba(0,0,0,0.4); padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block; margin-bottom: 0.75rem; }
+  .codex-desc { font-size: 0.88rem; color: var(--parchment2); line-height: 1.6; margin-bottom: 0.75rem; }
+  .codex-power {
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
     font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
+    color: var(--gold-dark);
+    font-style: italic;
   }
-  .char-role {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-  }
-  .arya-name { color: var(--neon-blue); }
-  .bugzilla-name { color: #ff6600; }
-  .chipmaster-name { color: var(--neon-purple); }
 
-  /* STATS BAR */
-  .stats-bar {
-    position: relative;
-    z-index: 10;
-    padding: 20px 40px;
-    background: rgba(3,6,16,0.95);
-    border-top: 1px solid var(--border-glow);
-    border-bottom: 1px solid var(--border-glow);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  .stat-item {
+  /* ===== RESULTS SCREEN ===== */
+  #results-screen {
+    padding: 5rem 1rem 4rem;
     text-align: center;
-    position: relative;
   }
-  .stat-value {
-    font-family: 'Orbitron';
-    font-size: 1.5rem;
-    font-weight: 900;
-    display: block;
-  }
-  .stat-label {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  .stat-blue { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
-  .stat-purple { color: var(--neon-purple); text-shadow: 0 0 20px var(--neon-purple); }
-  .stat-green { color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); }
-  .stat-pink { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
-  .stat-cyan { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
+  #results-screen.active { display: block; }
 
-  /* SECTION COMMON */
-  section {
-    position: relative;
-    z-index: 10;
-    padding: 80px 40px;
+  .results-container { max-width: 700px; margin: 0 auto; }
+
+  .results-crown { font-size: 5rem; display: block; margin-bottom: 1rem; animation: crownSpin 0.8s ease-out; }
+  @keyframes crownSpin {
+    from { transform: rotateY(180deg) scale(0); opacity: 0; }
+    to { transform: rotateY(0deg) scale(1); opacity: 1; }
   }
 
+  .results-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,0.5));
+  }
+
+  .results-score {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 1.5rem 0;
+  }
+  .score-good { color: var(--emerald-light); }
+  .score-mid { color: var(--gold); }
+  .score-low { color: var(--crimson-light); }
+
+  .results-message {
+    font-size: 1.1rem;
+    color: var(--parchment2);
+    font-style: italic;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .xp-gained {
+    background: rgba(255,215,0,0.1);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in { animation: fadeIn 0.5s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,215,0,0.15) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Notification */
+  #notification {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, rgba(26,26,62,0.98), rgba(10,10,30,0.98));
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    z-index: 200;
+    transition: transform 0.4s;
+    text-align: center;
+    max-width: 90vw;
+  }
+  #notification.show { transform: translateX(-50%) translateY(0); }
+
+  /* Section header */
   .section-header {
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: 2rem;
   }
-  .section-tag {
-    font-family: 'Share Tech Mono';
-    font-size: 0.7rem;
-    color: var(--neon-cyan);
-    letter-spacing: 4px;
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    margin-bottom: 12px;
-    display: block;
+    margin-bottom: 0.5rem;
   }
   .section-title {
-    font-family: 'Orbitron';
-    font-size: clamp(1.8rem, 3vw, 2.8rem);
-    font-weight: 900;
-    background: linear-gradient(135deg, #fff, var(--neon-blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 16px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--gold);
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.3));
   }
-  .section-sub {
-    color: var(--text-muted);
+  .section-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto 0;
+  }
+
+  /* Drag and drop for TLM puzzle */
+  .tlm-puzzle {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .tlm-puzzle-title {
+    font-family: 'Cinzel', serif;
     font-size: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.7;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    text-align: center;
   }
-
-  /* WORLDS GRID */
-  #worlds {
-    background: radial-gradient(ellipse at center, rgba(0,30,80,0.4) 0%, transparent 70%);
-  }
-
-  .worlds-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .world-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.4s;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-  }
-  .world-card::before {
-    content:'';
-    position:absolute; inset:0;
-    background: linear-gradient(135deg, transparent, rgba(0,212,255,0.05));
-    opacity:0;
-    transition: opacity 0.4s;
-  }
-  .world-card:hover { transform: translateY(-8px); border-color: var(--neon-blue); }
-  .world-card:hover::before { opacity:1; }
-  .world-card:hover .world-glow { opacity:0.3; }
-
-  .world-glow {
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 120px; height: 120px;
-    border-radius: 50%;
-    opacity: 0.1;
-    transition: opacity 0.4s;
-    filter: blur(30px);
-  }
-
-  .world-number {
-    font-family: 'Orbitron';
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
+  .drop-slots {
     display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .world-number::before {
-    content:'';
-    width: 20px; height: 1px;
-    background: currentColor;
-    display: inline-block;
-  }
-
-  .world-icon {
-    font-size: 2rem;
-    margin-bottom: 12px;
-  }
-
-  .world-title {
-    font-family: 'Orbitron';
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    line-height: 1.3;
-  }
-
-  .world-topics {
-    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
   }
-  .topic-chip {
-    font-family: 'Share Tech Mono';
-    font-size: 0.6rem;
-    padding: 3px 10px;
-    border-radius: 2px;
-    letter-spacing: 1px;
-  }
-
-  .world-mission {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .mission-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    animation: blink 1.5s ease infinite;
-  }
-
-  /* WORLD COLORS */
-  .w1 { --wc: #00ff88; }
-  .w2 { --wc: #00d4ff; }
-  .w3 { --wc: #b400ff; }
-  .w4 { --wc: #ff9900; }
-  .w5 { --wc: #ff00aa; }
-  .w6 { --wc: #ff4444; }
-  .w7 { --wc: #00ffcc; }
-  .w8 { --wc: #4488ff; }
-  .w9 { --wc: #aa44ff; }
-  .w10 { --wc: #ff6600; }
-
-  .world-card .world-title { color: var(--wc); }
-  .world-card .world-glow { background: var(--wc); }
-  .world-card .topic-chip { background: rgba(255,255,255,0.05); color: var(--wc); border: 1px solid rgba(255,255,255,0.1); }
-  .world-card .mission-dot { background: var(--wc); box-shadow: 0 0 8px var(--wc); }
-  .world-card .world-number { color: var(--wc); opacity:0.6; }
-
-  /* CAREER PATH */
-  #career {
-    background: radial-gradient(ellipse at 80% 50%, rgba(180,0,255,0.08) 0%, transparent 60%);
-  }
-
-  .career-path {
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .career-path::before {
-    content:'';
-    position:absolute;
-    left: 50%;
-    top:0; bottom:0;
-    width: 2px;
-    background: linear-gradient(180deg, var(--neon-blue), var(--neon-purple));
-    transform: translateX(-50%);
-    box-shadow: 0 0 10px var(--neon-blue);
-  }
-
-  .career-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 40px;
-    position: relative;
-  }
-  .career-item:nth-child(even) { flex-direction: row-reverse; }
-
-  .career-info {
-    width: calc(50% - 40px);
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(10px);
-    padding: 20px 24px;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-    transition: all 0.4s;
-    cursor: pointer;
-  }
-  .career-item:nth-child(even) .career-info {
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  }
-  .career-info:hover { border-color: var(--neon-blue); transform: scale(1.02); }
-
-  .career-node {
-    width: 50px;
-    height: 50px;
-    background: var(--dark-bg);
-    border: 2px solid var(--neon-blue);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    box-shadow: 0 0 20px var(--neon-blue), inset 0 0 10px rgba(0,212,255,0.2);
-    transition: all 0.3s;
-  }
-  .career-info:hover ~ .career-node { box-shadow: 0 0 40px var(--neon-blue); }
-
-  .career-level {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--neon-cyan);
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-  }
-  .career-title-text {
-    font-family: 'Orbitron';
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 8px;
-  }
-  .career-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
-
-  /* DASHBOARD SECTION */
-  #dashboard {
-    background: radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.06) 0%, transparent 60%);
-  }
-
-  .dashboard-grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 20px;
-  }
-
-  .dash-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .player-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    padding: 28px 20px;
-    text-align: center;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  }
-
-  .player-avatar-wrap {
-    width: 80px; height: 80px;
-    margin: 0 auto 16px;
-    position: relative;
-  }
-  .player-avatar-ring {
-    position: absolute; inset:-4px;
-    border: 2px solid var(--neon-blue);
-    border-radius: 50%;
-    box-shadow: 0 0 15px var(--neon-blue);
-    animation: rotate 4s linear infinite;
-  }
-  .player-avatar-img {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #1a2a4a, #0d1525);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 2px solid rgba(0,212,255,0.3);
-  }
-
-  .player-name {
-    font-family: 'Orbitron';
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 4px;
-  }
-  .player-rank {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--neon-blue);
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-  }
-
-  .player-stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .pstat {
-    background: rgba(0,212,255,0.05);
-    border: 1px solid rgba(0,212,255,0.1);
-    padding: 8px;
-    border-radius: 4px;
-    text-align: center;
-  }
-  .pstat-val {
-    font-family: 'Orbitron';
-    font-size: 0.95rem;
-    font-weight: 700;
-    display: block;
-  }
-  .pstat-lbl {
-    font-family: 'Share Tech Mono';
-    font-size: 0.55rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-  }
-
-  /* SKILLS RADAR */
-  .skills-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    padding: 20px;
-  }
-  .skills-title {
-    font-family: 'Orbitron';
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--neon-blue);
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-  }
-  .skill-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .skill-name {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    width: 100px;
-    flex-shrink: 0;
-  }
-  .skill-bar-bg {
-    flex: 1;
-    height: 4px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .skill-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 1s ease;
-  }
-  .skill-pct {
-    font-family: 'Share Tech Mono';
-    font-size: 0.6rem;
-    width: 30px;
-    text-align: right;
-  }
-
-  /* MAIN DASH AREA */
-  .dash-main {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .active-quest-card {
-    background: var(--card-bg);
-    border: 1px solid rgba(0,212,255,0.4);
-    backdrop-filter: blur(20px);
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  }
-  .active-quest-card::before {
-    content:'';
-    position:absolute; top:0; left:0; right:0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-  }
-
-  .quest-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .quest-tag {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--neon-green);
-    letter-spacing: 3px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .quest-tag::before {
-    content:'';
-    width:6px; height:6px;
-    background: var(--neon-green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--neon-green);
-    animation: blink 1s ease infinite;
-  }
-  .quest-reward {
-    font-family: 'Orbitron';
-    font-size: 0.7rem;
-    color: #ffd700;
-    text-shadow: 0 0 10px #ffd700;
-  }
-
-  .quest-title-text {
-    font-family: 'Orbitron';
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 8px;
-  }
-  .quest-desc {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
-
-  /* CODE EDITOR SNIPPET */
-  .code-snippet {
-    background: rgba(0,0,0,0.5);
-    border: 1px solid rgba(0,212,255,0.15);
-    border-radius: 4px;
-    padding: 16px;
-    font-family: 'Share Tech Mono';
-    font-size: 0.75rem;
-    line-height: 1.7;
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 20px;
-  }
-  .code-snippet::before {
-    content:'> VERIFICATION CODE';
-    display: block;
-    color: var(--neon-cyan);
-    letter-spacing: 2px;
-    font-size: 0.6rem;
-    margin-bottom: 8px;
-    opacity: 0.5;
-  }
-  .kw { color: var(--neon-purple); }
-  .fn { color: var(--neon-blue); }
-  .str { color: var(--neon-green); }
-  .cm { color: #556688; }
-  .num { color: #ff9944; }
-  .cl { color: var(--neon-cyan); }
-
-  .quest-progress-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .quest-progress-label {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-  .quest-progress-bar {
-    flex:1;
-    height: 8px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .quest-progress-fill {
-    height: 100%;
-    width: 65%;
-    background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
-    border-radius: 4px;
-    box-shadow: 0 0 10px var(--neon-blue);
-    animation: progress-pulse 2s ease-in-out infinite;
-  }
-  @keyframes progress-pulse { 0%,100%{box-shadow: 0 0 10px var(--neon-blue)} 50%{box-shadow: 0 0 20px var(--neon-cyan)} }
-
-  /* MINI GAMES GRID */
-  .minigames-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-  }
-  .minigame-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(10px);
-    padding: 16px;
-    cursor: pointer;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-  }
-  .minigame-card:hover { border-color: var(--neon-purple); transform: translateY(-4px); }
-  .mg-icon { font-size: 1.5rem; margin-bottom: 8px; }
-  .mg-title {
-    font-family: 'Orbitron';
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: var(--neon-purple);
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
-  .mg-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
-
-  /* ACHIEVEMENTS */
-  #achievements {
-    background: radial-gradient(ellipse at 50% 80%, rgba(180,0,255,0.08) 0%, transparent 60%);
-  }
-
-  .achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .achievement-card {
-    background: var(--card-bg);
-    border: 1px solid rgba(255,215,0,0.2);
-    backdrop-filter: blur(10px);
-    padding: 20px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.4s;
-    position: relative;
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-  .achievement-card:hover {
-    border-color: rgba(255,215,0,0.6);
-    transform: translateY(-6px);
-    box-shadow: 0 10px 30px rgba(255,215,0,0.1);
-  }
-  .achievement-card.locked {
-    opacity: 0.4;
-    filter: grayscale(80%);
-  }
-  .ach-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
-  .ach-name {
-    font-family: 'Orbitron';
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #ffd700;
-    margin-bottom: 6px;
-    line-height: 1.3;
-  }
-  .ach-desc { font-size: 0.72rem; color: var(--text-muted); }
-  .ach-xp {
-    font-family: 'Share Tech Mono';
-    font-size: 0.6rem;
-    color: var(--neon-green);
-    margin-top: 8px;
-    display: block;
-  }
-
-  /* LEADERBOARD */
-  #leaderboard { padding: 80px 40px; }
-
-  .leaderboard-wrap {
-    max-width: 700px;
-    margin: 0 auto;
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  }
-
-  .lb-header {
-    background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(180,0,255,0.1));
-    padding: 16px 24px;
-    display: grid;
-    grid-template-columns: 50px 1fr 100px 100px 100px;
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 2px;
-    border-bottom: 1px solid var(--border-glow);
-  }
-
-  .lb-row {
-    padding: 14px 24px;
-    display: grid;
-    grid-template-columns: 50px 1fr 100px 100px 100px;
-    align-items: center;
-    border-bottom: 1px solid rgba(0,212,255,0.05);
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-  .lb-row:hover { background: rgba(0,212,255,0.05); }
-  .lb-row.current-user { background: rgba(0,212,255,0.08); border-left: 3px solid var(--neon-blue); }
-
-  .lb-rank {
-    font-family: 'Orbitron';
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-  .rank-1 { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
-  .rank-2 { color: #c0c0c0; }
-  .rank-3 { color: #cd7f32; }
-
-  .lb-player {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .lb-avatar {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    border: 1px solid rgba(0,212,255,0.3);
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .lb-name {
-    font-family: 'Rajdhani';
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-  }
-  .lb-role {
-    font-family: 'Share Tech Mono';
-    font-size: 0.55rem;
-    color: var(--text-muted);
-  }
-
-  .lb-xp {
-    font-family: 'Orbitron';
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--neon-green);
-    text-align: center;
-  }
-  .lb-cov {
-    font-family: 'Share Tech Mono';
-    font-size: 0.75rem;
-    color: var(--neon-cyan);
-    text-align: center;
-  }
-  .lb-bugs {
-    font-family: 'Share Tech Mono';
-    font-size: 0.75rem;
-    color: #ff6644;
-    text-align: center;
-  }
-
-  /* FEATURES SECTION */
-  #features {
-    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.06) 0%, transparent 60%);
-  }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .feature-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(10px);
-    padding: 28px 24px;
-    transition: all 0.4s;
-    cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  }
-  .feature-card:hover { transform: translateY(-6px); border-color: var(--neon-blue); }
-
-  .feature-icon {
-    width: 48px; height: 48px;
-    background: rgba(0,212,255,0.1);
-    border: 1px solid rgba(0,212,255,0.3);
+  .drop-slot {
+    width: 90px;
+    height: 70px;
+    border: 2px dashed rgba(255,215,0,0.3);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    transition: all 0.4s;
-  }
-  .feature-card:hover .feature-icon {
-    background: rgba(0,212,255,0.2);
-    box-shadow: 0 0 20px rgba(0,212,255,0.3);
-  }
-  .feature-title {
-    font-family: 'Orbitron';
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 10px;
-  }
-  .feature-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
-
-  /* AI MENTOR SECTION */
-  #ai-mentor {
-    padding: 80px 40px;
-    background: linear-gradient(135deg, rgba(0,30,60,0.5) 0%, rgba(30,0,60,0.5) 100%);
-    position: relative;
-  }
-
-  .mentor-wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .mentor-chat {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    padding: 24px;
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  }
-
-  .chat-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-glow);
-  }
-  .arya-chat-avatar {
-    width: 40px; height: 40px;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: 0 0 15px var(--neon-blue);
-    overflow: hidden;
-  }
-  .arya-chat-name {
-    font-family: 'Orbitron';
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--neon-blue);
-  }
-  .arya-status {
-    font-family: 'Share Tech Mono';
-    font-size: 0.6rem;
-    color: var(--neon-green);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .arya-status::before {
-    content:'';
-    width:5px; height:5px;
-    background: var(--neon-green);
-    border-radius: 50%;
-    animation: blink 1.5s ease infinite;
-  }
-
-  .chat-messages {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
-    max-height: 240px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  .chat-messages::-webkit-scrollbar { width: 4px; }
-  .chat-messages::-webkit-scrollbar-track { background: transparent; }
-  .chat-messages::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 2px; }
-
-  .msg {
-    padding: 10px 14px;
-    border-radius: 2px;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    max-width: 90%;
-    animation: fadeIn 0.3s ease;
-  }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
-
-  .msg-arya {
-    background: rgba(0,212,255,0.08);
-    border: 1px solid rgba(0,212,255,0.2);
-    border-left: 3px solid var(--neon-blue);
-    color: var(--text-primary);
-  }
-  .msg-user {
-    background: rgba(180,0,255,0.08);
-    border: 1px solid rgba(180,0,255,0.2);
-    border-right: 3px solid var(--neon-purple);
-    color: var(--text-primary);
-    align-self: flex-end;
-  }
-
-  .chat-input-row {
-    display: flex;
-    gap: 8px;
-  }
-  .chat-input {
-    flex:1;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(0,212,255,0.2);
-    color: var(--text-primary);
-    font-family: 'Share Tech Mono';
-    font-size: 0.75rem;
-    padding: 10px 14px;
-    outline: none;
-    transition: border-color 0.3s;
-  }
-  .chat-input:focus { border-color: var(--neon-blue); }
-  .chat-input::placeholder { color: var(--text-muted); }
-  .chat-send {
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    border: none;
-    color: #fff;
-    font-family: 'Orbitron';
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    padding: 10px 16px;
-    cursor: pointer;
-    transition: all 0.3s;
-    white-space: nowrap;
-  }
-  .chat-send:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(0,212,255,0.4); }
-
-  /* Mentor character display */
-  .mentor-character-display {
-    text-align: center;
-    position: relative;
-  }
-
-  .mentor-hologram {
-    width: 200px;
-    height: 240px;
-    margin: 0 auto 24px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .mentor-ring-outer {
-    position: absolute;
-    width: 200px; height: 200px;
-    border: 2px solid rgba(0,212,255,0.3);
-    border-radius: 50%;
-    animation: rotate 8s linear infinite;
-    box-shadow: 0 0 30px rgba(0,212,255,0.2);
-  }
-  .mentor-ring-mid {
-    position: absolute;
-    width: 160px; height: 160px;
-    border: 1px solid rgba(180,0,255,0.4);
-    border-radius: 50%;
-    animation: rotate 5s linear infinite reverse;
-  }
-  .mentor-ring-inner {
-    position: absolute;
-    width: 120px; height: 120px;
-    border: 2px solid rgba(0,255,247,0.3);
-    border-radius: 50%;
-    animation: rotate 3s linear infinite;
-  }
-
-  /* FOOTER */
-  footer {
-    position: relative;
-    z-index: 10;
-    padding: 40px;
-    background: rgba(3,6,16,0.98);
-    border-top: 1px solid var(--border-glow);
-    text-align: center;
-  }
-  .footer-logo {
-    font-family: 'Orbitron';
-    font-size: 1.2rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 16px;
-  }
-  .footer-tagline {
-    font-family: 'Share Tech Mono';
     font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 3px;
-    margin-bottom: 24px;
+    color: var(--silver);
+    text-align: center;
+    transition: all 0.2s;
+    padding: 0.3rem;
+    font-family: 'Cinzel', serif;
   }
-  .footer-links {
+  .drop-slot.filled {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.1);
+    color: var(--gold);
+    font-size: 1.5rem;
+  }
+  .drop-slot.highlight { border-color: var(--emerald-light); background: rgba(46,204,113,0.1); }
+  .drag-pieces {
     display: flex;
+    gap: 0.5rem;
     justify-content: center;
-    gap: 30px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
   }
-  .footer-links a {
-    color: var(--text-muted);
-    text-decoration: none;
+  .drag-piece {
+    background: linear-gradient(135deg, rgba(75,0,130,0.6), rgba(26,26,62,0.9));
+    border: 1px solid var(--purple-light);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
     font-size: 0.8rem;
-    transition: color 0.3s;
+    color: var(--parchment);
+    transition: all 0.2s;
+    user-select: none;
+    text-align: center;
+    font-family: 'Cinzel', serif;
   }
-  .footer-links a:hover { color: var(--neon-blue); }
-  .footer-copy {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: rgba(122,159,204,0.4);
-    letter-spacing: 2px;
-  }
+  .drag-piece:hover:not(.placed) { transform: translateY(-3px); border-color: var(--gold); }
+  .drag-piece.placed { opacity: 0.3; cursor: default; }
+  .drag-piece.selected { border-color: var(--gold); background: rgba(255,215,0,0.2); transform: scale(1.05); }
 
-  /* NOTIFICATION POPUP */
-  .notification {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 5000;
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(20px);
-    padding: 16px 20px;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    transform: translateX(150%);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    min-width: 280px;
-    border-left: 3px solid var(--neon-green);
-  }
-  .notification.show { transform: translateX(0); }
-  .notif-title {
-    font-family: 'Orbitron';
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--neon-green);
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
-  .notif-msg {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  .notif-xp {
-    font-family: 'Share Tech Mono';
-    font-size: 0.65rem;
-    color: #ffd700;
-    margin-top: 6px;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-
-  /* SCROLLBAR */
+  /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--dark-bg); }
-  ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: var(--midnight); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
 
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 12px 20px; }
-    .nav-links { display: none; }
-    #hero { padding: 100px 20px 40px; }
-    .characters-row { gap: 20px; }
-    .char-avatar { width: 80px; height: 100px; }
-    .worlds-grid { grid-template-columns: 1fr; }
-    .career-path::before { left: 20px; }
-    .career-item { flex-direction: column; padding-left: 60px; }
-    .career-item:nth-child(even) { flex-direction: column; }
-    .career-info { width: 100%; }
-    .career-node { left: 20px; transform: none; }
-    .dashboard-grid { grid-template-columns: 1fr; }
-    .minigames-grid { grid-template-columns: 1fr 1fr; }
-    .mentor-wrap { grid-template-columns: 1fr; }
-    .mentor-character-display { display: none; }
-    section { padding: 60px 20px; }
-    .lb-header, .lb-row { grid-template-columns: 40px 1fr 80px; }
-    .lb-cov, .lb-bugs, .lb-header > *:nth-child(4), .lb-header > *:nth-child(5),
-    .lb-row > *:nth-child(4), .lb-row > *:nth-child(5) { display: none; }
-    .stats-bar { padding: 16px 20px; }
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .monster-display { flex-direction: column; gap: 1rem; }
+    .char-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   }
 </style>
 </head>
 <body>
 
-<div id="cursor"></div>
-<div id="cursor-dot"></div>
+<!-- Starfield canvas -->
+<canvas id="starfield"></canvas>
 
-<div id="circuit-bg">
-  <canvas id="circuitCanvas"></canvas>
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-title">⚔️ UVM Kingdom</div>
+  <div class="hud-stats">
+    <div class="stat-pill">👑 XP: <span id="hud-xp">0</span></div>
+    <div class="stat-pill">⚡ Streak: <span id="hud-streak">0</span></div>
+    <div class="stat-pill">🏆 Victories: <span id="hud-wins">0</span></div>
+    <div class="stat-pill">📖 Level: <span id="hud-level">Apprentice</span></div>
+  </div>
+  <div class="hud-nav">
+    <button class="hud-btn" onclick="showScreen('map')">🗺 Map</button>
+    <button class="hud-btn" onclick="showScreen('codex')">📜 Codex</button>
+    <button class="hud-btn" onclick="showScreen('title')">🏰 Home</button>
+  </div>
 </div>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Silicon<span>Verse</span></div>
-  <ul class="nav-links">
-    <li><a href="#worlds">Worlds</a></li>
-    <li><a href="#career">Career</a></li>
-    <li><a href="#dashboard">Dashboard</a></li>
-    <li><a href="#ai-mentor">AI Mentor</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#leaderboard">Leaderboard</a></li>
-  </ul>
-  <div class="nav-stats">
-    <div class="xp-bar-container">
-      <span class="xp-label">LVL 3</span>
-      <div class="xp-bar"><div class="xp-fill"></div></div>
-      <span class="xp-label">2350 XP</span>
+<!-- ===== TITLE SCREEN ===== -->
+<div id="title-screen" class="screen active">
+  <div class="title-castle">🏰</div>
+  <div class="game-title">UVM Kingdom</div>
+  <div class="game-subtitle">⚔️ The Verification Chronicles ⚔️</div>
+  <div class="title-divider"></div>
+  <p class="title-lore">
+    In the ancient realm of Silicon, where Protocol Monsters threaten the sanctity of design verification,
+    seven legendary heroes stand ready. You are the Architect — master of the UVM realm.
+    Build environments, forge TLM connections, and vanquish the beasts of functional bugs!
+  </p>
+
+  <div class="char-grid">
+    <div class="char-card-mini">
+      <span class="emoji">👑</span>
+      <span class="name">King</span>
+      <span class="role">uvm_test</span>
     </div>
-    <button class="nav-cta" onclick="showNotification('🚀 ENTERING SILICONVERSE...', 'Loading your verification lab...', '+0 XP')">LAUNCH GAME</button>
+    <div class="char-card-mini">
+      <span class="emoji">🧙</span>
+      <span class="name">Wizard</span>
+      <span class="role">uvm_sequence</span>
+    </div>
+    <div class="char-card-mini">
+      <span class="emoji">📯</span>
+      <span class="name">Messenger</span>
+      <span class="role">uvm_sequencer</span>
+    </div>
+    <div class="char-card-mini">
+      <span class="emoji">⚔️</span>
+      <span class="name">Knight</span>
+      <span class="role">uvm_driver</span>
+    </div>
+    <div class="char-card-mini">
+      <span class="emoji">🕵️</span>
+      <span class="name">Spy</span>
+      <span class="role">uvm_monitor</span>
+    </div>
+    <div class="char-card-mini">
+      <span class="emoji">⚖️</span>
+      <span class="name">Judge</span>
+      <span class="role">uvm_scoreboard</span>
+    </div>
+    <div class="char-card-mini">
+      <span class="emoji">📚</span>
+      <span class="name">Archivist</span>
+      <span class="role">uvm_coverage</span>
+    </div>
   </div>
-</nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-content">
-    <div class="hero-badge">⚡ AAA VERIFICATION RPG EXPERIENCE</div>
-    <h1 class="hero-title">
-      <span class="line1">SiliconVerse</span>
-      <span class="line2">THE VERIFICATION ODYSSEY</span>
-    </h1>
-    <p class="hero-desc">Master SystemVerilog, UVM, AMBA Protocols, and SoC Verification through an immersive RPG adventure. Defeat Bugzilla, build testbenches, and become the Legendary Verification Architect.</p>
-    <div class="hero-buttons">
-      <button class="btn-primary" onclick="showNotification('🎮 QUEST STARTED!', 'World 1: Digital Logic Kingdom unlocked!', '+100 XP')">BEGIN ODYSSEY</button>
-      <button class="btn-secondary" onclick="document.getElementById('worlds').scrollIntoView({behavior:'smooth'})">EXPLORE WORLDS</button>
+  <button class="btn-epic" onclick="startGame()">⚔️ Begin Your Quest</button>
+  <button class="btn-epic btn-secondary" onclick="showScreen('codex')">📜 View Codex</button>
+</div>
+
+<!-- ===== MAP SCREEN ===== -->
+<div id="map-screen" class="screen">
+  <div class="section-header">
+    <div class="section-eyebrow">The Realm</div>
+    <div class="map-title">Kingdom Map</div>
+    <div class="map-subtitle">Choose your realm — learn, battle, conquer</div>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="kingdom-map" id="realm-grid"></div>
+</div>
+
+<!-- ===== LESSON SCREEN ===== -->
+<div id="lesson-screen" class="screen">
+  <div class="lesson-container" id="lesson-content"></div>
+</div>
+
+<!-- ===== QUIZ SCREEN ===== -->
+<div id="quiz-screen" class="screen">
+  <div class="quiz-container">
+    <div class="section-header">
+      <div class="section-eyebrow" id="quiz-realm-label">Battle Arena</div>
+      <div class="section-title" id="quiz-title">⚔️ Monster Battle</div>
     </div>
 
-    <!-- Characters -->
-    <div class="characters-row">
+    <div class="quiz-progress">
+      <div class="progress-label" id="progress-label">Question 1 / 5</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-label" id="score-label">Score: 0</div>
+    </div>
 
-      <!-- ARYA -->
-      <div class="character-card" onclick="showNotification('💙 ARYA ACTIVATED', 'Your AI Mentor is ready to guide you!', '+50 XP')">
-        <div class="char-avatar">
-          <div class="char-arya">
-            <div class="char-body">
-              <div class="hologram-ring"></div>
-              <div class="hologram-ring2"></div>
-              <div class="human-figure">
-                <!-- ARYA SVG - Female AI mentor with futuristic look -->
-                <svg class="arya-svg" viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Glow effect -->
-                  <defs>
-                    <filter id="arya-glow">
-                      <feGaussianBlur stdDeviation="2" result="blur"/>
-                      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                    </filter>
-                    <linearGradient id="arya-suit" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style="stop-color:#0099cc"/>
-                      <stop offset="100%" style="stop-color:#6600cc"/>
-                    </linearGradient>
-                    <linearGradient id="arya-skin" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style="stop-color:#c8854a"/>
-                      <stop offset="100%" style="stop-color:#a06030"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Body/suit -->
-                  <rect x="20" y="42" width="30" height="32" rx="4" fill="url(#arya-suit)" opacity="0.95"/>
-                  <!-- Suit lines/details -->
-                  <line x1="35" y1="44" x2="35" y2="72" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
-                  <rect x="28" y="48" width="6" height="8" rx="2" fill="#00d4ff" opacity="0.5"/>
-                  <rect x="36" y="48" width="6" height="8" rx="2" fill="#00d4ff" opacity="0.5"/>
-                  <!-- Circuit lines on suit -->
-                  <polyline points="22,56 27,56 27,60 33,60" stroke="#00fff7" stroke-width="0.8" fill="none" opacity="0.7"/>
-                  <polyline points="48,56 43,56 43,60 37,60" stroke="#00fff7" stroke-width="0.8" fill="none" opacity="0.7"/>
-                  <!-- Arms -->
-                  <rect x="10" y="42" width="11" height="22" rx="5" fill="url(#arya-suit)" opacity="0.9"/>
-                  <rect x="49" y="42" width="11" height="22" rx="5" fill="url(#arya-suit)" opacity="0.9"/>
-                  <!-- Hands -->
-                  <ellipse cx="15.5" cy="66" rx="5.5" ry="4" fill="url(#arya-skin)"/>
-                  <ellipse cx="54.5" cy="66" rx="5.5" ry="4" fill="url(#arya-skin)"/>
-                  <!-- Legs -->
-                  <rect x="22" y="72" width="11" height="16" rx="4" fill="#0055aa" opacity="0.9"/>
-                  <rect x="37" y="72" width="11" height="16" rx="4" fill="#0055aa" opacity="0.9"/>
-                  <!-- Boots -->
-                  <rect x="20" y="84" width="14" height="6" rx="3" fill="#003377"/>
-                  <rect x="36" y="84" width="14" height="6" rx="3" fill="#003377"/>
-                  <!-- Neck -->
-                  <rect x="29" y="34" width="12" height="10" rx="4" fill="url(#arya-skin)"/>
-                  <!-- Head -->
-                  <ellipse cx="35" cy="27" rx="14" ry="16" fill="url(#arya-skin)"/>
-                  <!-- Hair -->
-                  <path d="M21,22 Q18,10 35,8 Q52,10 49,22 Q45,14 35,13 Q25,14 21,22Z" fill="#1a0066" opacity="0.9"/>
-                  <!-- Holographic headset -->
-                  <rect x="19" y="20" width="4" height="14" rx="2" fill="#00d4ff" opacity="0.8"/>
-                  <rect x="47" y="20" width="4" height="14" rx="2" fill="#00d4ff" opacity="0.8"/>
-                  <rect x="19" y="20" width="32" height="3" rx="1.5" fill="#0099cc" opacity="0.7"/>
-                  <!-- Visor/eye piece -->
-                  <rect x="26" y="24" width="18" height="7" rx="3" fill="#001133" opacity="0.85"/>
-                  <rect x="27" y="25" width="16" height="5" rx="2.5" fill="#00aaff" opacity="0.4"/>
-                  <!-- Eyes behind visor -->
-                  <ellipse cx="30" cy="27.5" rx="3" ry="2.5" fill="#00d4ff" opacity="0.9"/>
-                  <ellipse cx="40" cy="27.5" rx="3" ry="2.5" fill="#00d4ff" opacity="0.9"/>
-                  <!-- Mouth -->
-                  <path d="M30,35 Q35,38 40,35" stroke="#a06040" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                  <!-- Energy aura -->
-                  <ellipse cx="35" cy="45" rx="32" ry="38" fill="none" stroke="#00d4ff" stroke-width="0.5" opacity="0.25"/>
-                  <!-- Circuit dots on forehead -->
-                  <circle cx="35" cy="18" r="1.5" fill="#00fff7" opacity="0.8"/>
-                  <circle cx="30" cy="16" r="1" fill="#00d4ff" opacity="0.6"/>
-                  <circle cx="40" cy="16" r="1" fill="#00d4ff" opacity="0.6"/>
-                </svg>
-              </div>
+    <div class="battle-arena">
+      <div class="monster-display">
+        <div class="monster-card">
+          <span class="monster-icon" id="monster-icon">👹</span>
+          <div class="monster-name" id="monster-name">Protocol Beast</div>
+          <div class="monster-hp-bar"><div class="monster-hp-fill" id="monster-hp" style="width:100%"></div></div>
+        </div>
+        <div class="vs-text">VS</div>
+        <div class="hero-display">
+          <span class="hero-icon" id="hero-icon">👑</span>
+          <div style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--gold);margin-top:0.5rem" id="hero-name">You</div>
+        </div>
+      </div>
+      <div class="question-text" id="question-text">Loading question...</div>
+    </div>
+
+    <div class="options-grid" id="options-container"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+
+    <div style="text-align:center;margin-top:1.5rem">
+      <button class="btn-epic" id="next-btn" onclick="nextQuestion()" style="display:none;font-size:1rem;padding:0.7rem 2rem">
+        ⚔️ Continue Battle
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CODEX SCREEN ===== -->
+<div id="codex-screen" class="screen">
+  <div class="codex-container">
+    <div class="section-header">
+      <div class="section-eyebrow">Knowledge Vault</div>
+      <div class="section-title">📜 The UVM Codex</div>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="codex-grid">
+      <div class="codex-card" style="--char-color:#FFD700">
+        <div class="card-glow"></div>
+        <span class="codex-icon">👑</span>
+        <div class="codex-title">The King</div>
+        <div class="codex-uvm">uvm_test</div>
+        <div class="codex-desc">The supreme ruler who commands the entire verification campaign. He decides which sequences to run and configures the environment from his throne room.</div>
+        <div class="codex-power">⚡ Power: run_phase() — starts the verification campaign</div>
+      </div>
+      <div class="codex-card" style="--char-color:#9B59B6">
+        <div class="card-glow"></div>
+        <span class="codex-icon">🧙</span>
+        <div class="codex-title">The Wizard</div>
+        <div class="codex-uvm">uvm_sequence</div>
+        <div class="codex-desc">Master of stimulus spells. He crafts transactions (sequence items) using arcane knowledge of the protocol. His body() task generates the magic.</div>
+        <div class="codex-power">⚡ Power: body() task — conjures transaction sequences</div>
+      </div>
+      <div class="codex-card" style="--char-color:#3498DB">
+        <div class="card-glow"></div>
+        <span class="codex-icon">📯</span>
+        <div class="codex-title">The Messenger</div>
+        <div class="codex-uvm">uvm_sequencer</div>
+        <div class="codex-desc">The royal courier who routes transactions between the Wizard and the Knight. Uses a TLM FIFO to ensure proper sequencing and arbitration.</div>
+        <div class="codex-power">⚡ Power: TLM arbitration — routes seq_items to driver</div>
+      </div>
+      <div class="codex-card" style="--char-color:#E74C3C">
+        <div class="card-glow"></div>
+        <span class="codex-icon">⚔️</span>
+        <div class="codex-title">The Knight</div>
+        <div class="codex-uvm">uvm_driver</div>
+        <div class="codex-desc">The fearless warrior who drives signals onto the DUT interface. He receives transactions from the Messenger and converts them to pin-level activity.</div>
+        <div class="codex-power">⚡ Power: run_phase() — drives DUT interface signals</div>
+      </div>
+      <div class="codex-card" style="--char-color:#1ABC9C">
+        <div class="card-glow"></div>
+        <span class="codex-icon">🕵️</span>
+        <div class="codex-title">The Spy</div>
+        <div class="codex-uvm">uvm_monitor</div>
+        <div class="codex-desc">The silent observer who watches all DUT activity passively. He captures bus transactions and broadcasts them through analysis ports to the Judge and Archivist.</div>
+        <div class="codex-power">⚡ Power: uvm_analysis_port — broadcasts observations</div>
+      </div>
+      <div class="codex-card" style="--char-color:#F39C12">
+        <div class="card-glow"></div>
+        <span class="codex-icon">⚖️</span>
+        <div class="codex-title">The Judge</div>
+        <div class="codex-uvm">uvm_scoreboard</div>
+        <div class="codex-desc">The arbiter of truth who compares actual DUT output against expected values. He issues verdicts — PASS or FAIL — to determine the fate of the design.</div>
+        <div class="codex-power">⚡ Power: write() — receives and checks transactions</div>
+      </div>
+      <div class="codex-card" style="--char-color:#2ECC71">
+        <div class="card-glow"></div>
+        <span class="codex-icon">📚</span>
+        <div class="codex-title">The Archivist</div>
+        <div class="codex-uvm">functional coverage</div>
+        <div class="codex-desc">The keeper of records who ensures all design scenarios have been exercised. Uses covergroups and coverpoints to measure verification completeness.</div>
+        <div class="codex-power">⚡ Power: covergroup — measures coverage closure</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem">
+      <div class="concept-title" style="justify-content:center;margin-bottom:1.5rem">🏰 UVM Architecture Flow</div>
+      <div class="tlm-diagram" style="flex-direction:column;gap:0.5rem">
+        <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap">
+          <div class="tlm-box" style="--box-from:#4B0082;--box-to:#2d0052;--box-border:rgba(155,89,182,0.6)">
+            <span class="tlm-emoji">👑</span>
+            <div class="tlm-name">King</div>
+            <div class="tlm-uvm">uvm_test</div>
+          </div>
+          <div class="tlm-arrow">→</div>
+          <div class="tlm-box" style="--box-from:#1a3a6b;--box-to:#0d1f3a;--box-border:rgba(52,152,219,0.6)">
+            <span class="tlm-emoji">🏗️</span>
+            <div class="tlm-name">Environment</div>
+            <div class="tlm-uvm">uvm_env</div>
+          </div>
+          <div class="tlm-arrow">→</div>
+          <div class="tlm-box" style="--box-from:#1a3a6b;--box-to:#0d1f3a;--box-border:rgba(52,152,219,0.6)">
+            <span class="tlm-emoji">🔧</span>
+            <div class="tlm-name">Agent</div>
+            <div class="tlm-uvm">uvm_agent</div>
+          </div>
+        </div>
+        <div class="tlm-arrow" style="transform:rotate(90deg)">→</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap">
+          <div class="tlm-box" style="--box-from:#6b1a1a;--box-to:#3a0d0d;--box-border:rgba(231,76,60,0.6)">
+            <span class="tlm-emoji">⚔️</span>
+            <div class="tlm-name">Knight</div>
+            <div class="tlm-uvm">uvm_driver</div>
+          </div>
+          <div class="tlm-arrow">←</div>
+          <div class="tlm-box" style="--box-from:#1a1a6b;--box-to:#0d0d3a;--box-border:rgba(52,152,219,0.6)">
+            <span class="tlm-emoji">📯</span>
+            <div class="tlm-name">Messenger</div>
+            <div class="tlm-uvm">uvm_sequencer</div>
+          </div>
+          <div class="tlm-arrow">←</div>
+          <div class="tlm-box" style="--box-from:#4B0082;--box-to:#2d0052;--box-border:rgba(155,89,182,0.6)">
+            <span class="tlm-emoji">🧙</span>
+            <div class="tlm-name">Wizard</div>
+            <div class="tlm-uvm">uvm_sequence</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:0.5rem;flex-wrap:wrap">
+          <div class="tlm-box" style="--box-from:#1a6b3a;--box-to:#0d3a1f;--box-border:rgba(46,204,113,0.6)">
+            <span class="tlm-emoji">🕵️</span>
+            <div class="tlm-name">Spy</div>
+            <div class="tlm-uvm">uvm_monitor</div>
+          </div>
+          <div class="tlm-arrow">→</div>
+          <div class="tlm-box" style="--box-from:#6b4a1a;--box-to:#3a270d;--box-border:rgba(243,156,18,0.6)">
+            <span class="tlm-emoji">⚖️</span>
+            <div class="tlm-name">Judge</div>
+            <div class="tlm-uvm">uvm_scoreboard</div>
+          </div>
+          <div class="tlm-arrow" style="opacity:0.4">+</div>
+          <div class="tlm-box" style="--box-from:#1a6b3a;--box-to:#0d3a1f;--box-border:rgba(46,204,113,0.6)">
+            <span class="tlm-emoji">📚</span>
+            <div class="tlm-name">Archivist</div>
+            <div class="tlm-uvm">coverage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-epic" onclick="showScreen('map')" style="font-size:1rem;padding:0.75rem 2.5rem">⚔️ Enter Kingdom</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULTS SCREEN ===== -->
+<div id="results-screen" class="screen">
+  <div class="results-container">
+    <span class="results-crown" id="results-crown">🏆</span>
+    <div class="results-title" id="results-title">Victory!</div>
+    <div class="results-message" id="results-message"></div>
+    <div class="results-score" id="results-score"></div>
+    <div class="xp-gained" id="xp-gained">+0 XP Earned</div>
+    <div style="margin-top:2rem">
+      <button class="btn-epic" onclick="showScreen('map')">🗺️ Back to Kingdom</button>
+      <button class="btn-epic btn-secondary" onclick="retryRealm()">🔄 Retry Realm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notification -->
+<div id="notification"></div>
+
+<script>
+// ===== STARFIELD =====
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.2,
+      speed: Math.random() * 0.3 + 0.05,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.twinkle += 0.02;
+    const alpha = 0.4 + Math.sin(s.twinkle) * 0.4;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,220,${alpha})`;
+    ctx.fill();
+    s.y += s.speed;
+    if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
+  });
+  requestAnimationFrame(animateStars);
+}
+
+resizeCanvas(); initStars(); animateStars();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+// ===== GAME STATE =====
+const state = {
+  xp: 0,
+  streak: 0,
+  wins: 0,
+  level: 'Apprentice',
+  completedRealms: new Set(),
+  currentRealm: null,
+  currentQ: 0,
+  score: 0,
+  quizQuestions: [],
+  selectedPiece: null
+};
+
+const levels = [
+  { name: 'Apprentice', minXP: 0 },
+  { name: 'Squire', minXP: 100 },
+  { name: 'Knight', minXP: 250 },
+  { name: 'Wizard', minXP: 500 },
+  { name: 'Champion', minXP: 800 },
+  { name: 'Architect', minXP: 1200 }
+];
+
+// ===== REALMS =====
+const realms = [
+  {
+    id: 'realm1',
+    name: 'The Throne Room',
+    icon: '👑',
+    desc: 'Learn about uvm_test — the King who rules the verification realm and commands the army.',
+    chars: ['👑 King (uvm_test)', '🏗️ Env (uvm_env)'],
+    monster: { name: 'The Null Pointer Beast', icon: '👹' },
+    heroIcon: '👑', heroName: 'The King',
+    unlocked: true,
+    questions: [
+      {
+        q: 'The King (uvm_test) wishes to begin the campaign. Which sacred method does he call to start the verification?',
+        options: ['build_phase()', 'run_phase()', 'configure_phase()', 'start_of_simulation_phase()'],
+        answer: 1,
+        feedback: 'The King calls run_phase() to begin the verification campaign! The run_phase is where sequences are started and the DUT is stimulated.'
+      },
+      {
+        q: 'The King wants to configure his Knight\'s (driver) active/passive mode before battle. In which phase should he set this?',
+        options: ['run_phase()', 'main_phase()', 'start_of_simulation_phase()', 'build_phase()'],
+        answer: 3,
+        feedback: 'Configuration happens in build_phase()! Components are constructed and configured before simulation begins. The factory creates components here.'
+      },
+      {
+        q: 'The King creates his Environment with a magical factory spell. What is the correct UVM factory method?',
+        options: ['new my_env', 'my_env.create()', 'my_env::type_id::create("env", this)', 'factory.build(my_env)'],
+        answer: 2,
+        feedback: 'The UVM factory uses type_id::create() — this enables the factory override pattern, which is crucial for testbench reuse and flexibility!'
+      },
+      {
+        q: 'The King\'s test class must extend which mighty base class to join the UVM Kingdom?',
+        options: ['uvm_object', 'uvm_component', 'uvm_test', 'uvm_env'],
+        answer: 2,
+        feedback: 'All test classes extend uvm_test, which itself extends uvm_component. This gives access to all UVM phases and component hierarchy features!'
+      },
+      {
+        q: 'The King sends a royal decree to his Wizard using the config database. What UVM mechanism does he use?',
+        options: ['uvm_event', 'uvm_config_db#()::set()', 'uvm_tlm_fifo', 'uvm_reg_block'],
+        answer: 1,
+        feedback: 'The uvm_config_db is the Kingdom\'s royal messenger system! It allows the test to pass configuration values down the component hierarchy.'
+      }
+    ]
+  },
+  {
+    id: 'realm2',
+    name: 'The Wizard\'s Tower',
+    icon: '🧙',
+    desc: 'Master uvm_sequence and sequence items — the spells that generate verification stimulus.',
+    chars: ['🧙 Wizard (uvm_sequence)', '📦 Scroll (seq_item)'],
+    monster: { name: 'The Unconstrained Demon', icon: '🧿' },
+    heroIcon: '🧙', heroName: 'The Wizard',
+    unlocked: false,
+    questions: [
+      {
+        q: 'The Wizard casts his sequence spell. Which sacred task holds the sequence\'s main logic?',
+        options: ['main()', 'execute()', 'body()', 'start()'],
+        answer: 2,
+        feedback: 'The body() task is where the Wizard writes his sequence logic! It\'s the main execution method of uvm_sequence that generates stimulus.'
+      },
+      {
+        q: 'The Wizard\'s scroll (sequence item) must randomize its magical values. What SystemVerilog keyword does he use?',
+        options: ['random', 'randomize()', 'rand_mode()', '$urandom()'],
+        answer: 1,
+        feedback: 'The .randomize() method triggers constrained random generation! Combined with rand variables and constraints, it creates valid test scenarios.'
+      },
+      {
+        q: 'A sequence item must extend which ancient tome to be valid in the UVM Kingdom?',
+        options: ['uvm_object', 'uvm_transaction', 'uvm_sequence_item', 'uvm_component'],
+        answer: 2,
+        feedback: 'Sequence items extend uvm_sequence_item, which extends uvm_transaction → uvm_object. This gives them printing, copying, comparing and recording capabilities!'
+      },
+      {
+        q: 'The Wizard wants to send his spell (sequence item) to the Knight. What sacred two-step ritual does he perform?',
+        options: [
+          'send_item() then release_item()',
+          'start_item() then finish_item()',
+          'create_item() then execute_item()',
+          'request_item() then send_item()'
+        ],
+        answer: 1,
+        feedback: 'The two-step ritual is start_item() → finish_item()! start_item grants access to the sequencer, finish_item sends the item and waits for completion.'
+      },
+      {
+        q: 'The Wizard uses a constraint to limit damage (data) values. What is the correct SystemVerilog syntax?',
+        options: [
+          'limit data { data < 256; }',
+          'constraint c_data { data inside {[0:255]}; }',
+          'rand_constraint data = [0,255];',
+          'data.constrain(0, 255);'
+        ],
+        answer: 1,
+        feedback: 'Constraints use the constraint block syntax! The inside operator is perfect for range constraints. Constraints are the Wizard\'s most powerful spells!'
+      }
+    ]
+  },
+  {
+    id: 'realm3',
+    name: 'The Messenger\'s Hall',
+    icon: '📯',
+    desc: 'Understand uvm_sequencer — the royal courier routing transactions to the Knight.',
+    chars: ['📯 Messenger (uvm_sequencer)', '⚔️ Knight (uvm_driver)'],
+    monster: { name: 'The Deadlock Hydra', icon: '🐉' },
+    heroIcon: '📯', heroName: 'The Messenger',
+    unlocked: false,
+    questions: [
+      {
+        q: 'The Messenger routes transactions from Wizard to Knight. What TLM port does the Knight use to request items?',
+        options: ['uvm_analysis_port', 'seq_item_port', 'uvm_put_port', 'uvm_tlm_fifo'],
+        answer: 1,
+        feedback: 'The Knight uses seq_item_port to pull items from the Messenger! This is a TLM pull port — the driver requests items, giving it flow control over stimulus.'
+      },
+      {
+        q: 'The Messenger receives a transaction from the Wizard. What method does the Knight call to get it?',
+        options: ['receive_item()', 'get_next_item()', 'pull_item()', 'fetch_transaction()'],
+        answer: 1,
+        feedback: 'get_next_item() blocks until a transaction is available, then returns it! The Knight must then call item_done() to signal completion to the Messenger.'
+      },
+      {
+        q: 'After driving signals, the Knight signals completion to the Messenger using:',
+        options: ['finish_item()', 'release()', 'item_done()', 'complete_item()'],
+        answer: 2,
+        feedback: 'item_done() is the Knight\'s signal to the Messenger that the transaction has been driven! This unblocks the Wizard\'s finish_item() call.'
+      },
+      {
+        q: 'The Sequencer-Driver handshake is a critical TLM protocol. What is the correct order?',
+        options: [
+          'item_done → get_next_item → drive → repeat',
+          'get_next_item → drive DUT → item_done → repeat',
+          'drive DUT → get_next_item → item_done → repeat',
+          'start_item → get_next_item → item_done → drive'
+        ],
+        answer: 1,
+        feedback: 'The sacred handshake: get_next_item() → drive signals → item_done()! This ensures the sequence paces correctly with the DUT interface timing.'
+      },
+      {
+        q: 'A uvm_sequencer handles multiple Wizards (sequences) competing. What is this mechanism called?',
+        options: ['Priority routing', 'Sequence arbitration', 'Round-robin dispatch', 'TLM multiplexing'],
+        answer: 1,
+        feedback: 'Sequence arbitration! The sequencer manages priorities and ordering of multiple sequences. By default it uses FIFO arbitration, but can be configured for weighted, random, or strict priority modes.'
+      }
+    ]
+  },
+  {
+    id: 'realm4',
+    name: 'The Spy\'s Observatory',
+    icon: '🕵️',
+    desc: 'Master uvm_monitor and analysis ports — the Kingdom\'s surveillance network.',
+    chars: ['🕵️ Spy (uvm_monitor)', '📡 Analysis Port'],
+    monster: { name: 'The Silent Bug Wraith', icon: '👻' },
+    heroIcon: '🕵️', heroName: 'The Spy',
+    unlocked: false,
+    questions: [
+      {
+        q: 'The Spy observes the DUT passively. What type of port does he use to broadcast his findings?',
+        options: ['uvm_put_port', 'uvm_get_port', 'uvm_analysis_port', 'uvm_blocking_put_port'],
+        answer: 2,
+        feedback: 'The uvm_analysis_port is the Spy\'s broadcast network! It\'s a write-only port that can connect to multiple analysis exports — perfect for broadcasting to both Judge and Archivist simultaneously!'
+      },
+      {
+        q: 'The Spy collects a bus transaction and wants to send it to the Judge. What method does he call?',
+        options: ['send()', 'broadcast()', 'write()', 'publish()'],
+        answer: 2,
+        feedback: 'The write() method broadcasts transactions through the analysis port! All connected analysis exports receive the transaction simultaneously — truly a royal broadcast network!'
+      },
+      {
+        q: 'Why should the Monitor never drive any DUT signals?',
+        options: [
+          'It lacks permission from the King',
+          'Monitors must be purely passive observers to avoid corrupting DUT behavior',
+          'Only Drivers can access interfaces',
+          'It would create a timing conflict'
+        ],
+        answer: 1,
+        feedback: 'The Spy is a passive observer — he NEVER drives signals! Driving from a monitor would corrupt the DUT\'s response and invalidate the observation. Passive monitoring preserves stimulus/response separation.'
+      },
+      {
+        q: 'The Spy\'s analysis port connects to BOTH the Judge AND Archivist. How many write() calls are needed?',
+        options: ['2 — one for each subscriber', '1 — analysis_port fans out automatically', '0 — they subscribe passively', 'Depends on priority settings'],
+        answer: 1,
+        feedback: 'Just ONE write() call! The uvm_analysis_port automatically fans out to all connected exports. This is the beauty of the TLM analysis broadcast mechanism — add more subscribers without changing the monitor!'
+      },
+      {
+        q: 'The Spy clones a transaction before sending it through the analysis port. Why?',
+        options: [
+          'To increase performance',
+          'To prevent the scoreboard from modifying the original transaction',
+          'Analysis ports require cloned items',
+          'It\'s not necessary — analysis ports copy automatically'
+        ],
+        answer: 1,
+        feedback: 'Cloning is crucial! Without cloning, all connected components share the same object reference. If one component modifies it, others see corrupted data. Always clone before writing to an analysis port!'
+      }
+    ]
+  },
+  {
+    id: 'realm5',
+    name: 'The Hall of Judgment',
+    icon: '⚖️',
+    desc: 'Conquer the Judge (uvm_scoreboard) — the arbiter of DUT correctness and truth.',
+    chars: ['⚖️ Judge (uvm_scoreboard)', '📊 Verdict System'],
+    monster: { name: 'The False Positive Phantom', icon: '🌀' },
+    heroIcon: '⚖️', heroName: 'The Judge',
+    unlocked: false,
+    questions: [
+      {
+        q: 'The Judge compares expected vs actual values. What UVM method does he call to issue a failure verdict?',
+        options: ['uvm_error()', "`uvm_fatal()", '`uvm_error("SB","Mismatch!")', '`uvm_fail()'],
+        answer: 2,
+        feedback: '`uvm_error() is the Judge\'s verdict! It logs the error, increments the error count, and continues simulation. `uvm_fatal stops simulation immediately. Use error for functional mismatches!'
+      },
+      {
+        q: 'The Judge receives transactions from the Spy\'s analysis port. What interface does the scoreboard implement?',
+        options: ['uvm_analysis_port', 'uvm_analysis_export', 'uvm_tlm_analysis_fifo', 'uvm_put_imp'],
+        answer: 1,
+        feedback: 'The scoreboard implements uvm_analysis_export (or uvm_tlm_analysis_fifo)! The export receives write() calls. Ports push data, exports receive it — remember the direction!'
+      },
+      {
+        q: 'A reference model sits alongside the Judge to predict expected values. It receives the same stimulus as the DUT. This pattern is called:',
+        options: ['Dual verification', 'Scoreboard prediction', 'Reference model / predictor pattern', 'Parallel simulation'],
+        answer: 2,
+        feedback: 'The reference model/predictor pattern! The predictor receives input transactions, computes expected outputs, and queues them. The scoreboard then compares actual DUT outputs against these predictions.'
+      },
+      {
+        q: 'At the end of simulation, the Judge wants to report unchecked transactions. Which phase should he use?',
+        options: ['run_phase()', 'check_phase()', 'final_phase()', 'report_phase()'],
+        answer: 1,
+        feedback: 'check_phase() is the Judge\'s final review! It runs after run_phase and is perfect for checking for leftover unmatched transactions. Then report_phase() summarizes the verdict!'
+      },
+      {
+        q: 'Two input analysis FIFOs are needed — one for expected, one for actual. What component handles queuing?',
+        options: ['uvm_analysis_port', 'uvm_tlm_analysis_fifo', 'uvm_queue', 'uvm_tlm_fifo'],
+        answer: 1,
+        feedback: 'The uvm_tlm_analysis_fifo provides both an analysis export (for write()) and a get port for reading transactions! It queues transactions between the write rate and the scoreboard\'s comparison rate.'
+      }
+    ]
+  },
+  {
+    id: 'realm6',
+    name: 'The Archive Library',
+    icon: '📚',
+    desc: 'Master functional coverage — the Archivist\'s mission to verify scenario completeness.',
+    chars: ['📚 Archivist (coverage)', '📋 Covergroup'],
+    monster: { name: 'The Uncovered Corner Case', icon: '🦂' },
+    heroIcon: '📚', heroName: 'The Archivist',
+    unlocked: false,
+    questions: [
+      {
+        q: 'The Archivist tracks which scenarios have been tested. What SystemVerilog construct does he use?',
+        options: ['assert property', 'covergroup', 'coverage_model', 'scenario_db'],
+        answer: 1,
+        feedback: 'Covergroups are the Archivist\'s primary records! They contain coverpoints (individual signals/variables to track) and crosses (combinations of coverpoints). Coverage closes the verification loop!'
+      },
+      {
+        q: 'The Archivist samples his coverage when a transaction arrives. What triggers this sampling?',
+        options: ['Automatic sampling at end of sim', 'The .sample() method or event triggers', 'UVM phase completion', 'The write() method only'],
+        answer: 1,
+        feedback: 'The .sample() method explicitly samples the covergroup! Coverage can also be triggered by events using @(event) in the covergroup declaration. Called in the write() implementation when a transaction arrives.'
+      },
+      {
+        q: 'The Kingdom requires 100% coverage closure. What does this mean in UVM/SystemVerilog terms?',
+        options: [
+          'Every line of testbench code was executed',
+          'All coverpoints reached their goal (default 100% bin hit)',
+          'The simulation ran without errors',
+          'All assertions passed'
+        ],
+        answer: 1,
+        feedback: 'Coverage closure means all coverpoint bins have been hit the required number of times! Without this, the design might have untested corner cases that hide bugs. Coverage drives the verification completion criterion.'
+      },
+      {
+        q: 'The Archivist wants to track all combinations of address and data. What coverage construct does he use?',
+        options: ['multi_point', 'cross', 'intersection', 'combo_cover'],
+        answer: 1,
+        feedback: 'Cross coverage! Cross addr_cp, data_cp; creates bins for every combination of the crossed coverpoints. This ensures corner cases like max_address + max_data are tested — vital for complete verification!'
+      },
+      {
+        q: 'The Archivist reports 75% coverage. The King demands 100%. What is the BEST strategy?',
+        options: [
+          'Add more random seeds',
+          'Analyze uncovered bins and write directed sequences targeting those scenarios',
+          'Increase simulation time',
+          'Disable the uncovered bins'
+        ],
+        answer: 1,
+        feedback: 'Analyze the coverage report, identify uncovered bins, then write directed test sequences! Coverage-driven verification means using the coverage data to guide further testing. Never disable bins — that\'s cheating the verification!'
+      }
+    ]
+  }
+];
+
+// ===== SCREENS =====
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(name + '-screen');
+  if (target) {
+    target.classList.add('active');
+    target.classList.add('fade-in');
+    setTimeout(() => target.classList.remove('fade-in'), 500);
+  }
+  const hud = document.getElementById('hud');
+  if (name === 'title') {
+    hud.classList.remove('visible');
+  } else {
+    hud.classList.add('visible');
+    updateHUD();
+  }
+  if (name === 'map') renderMap();
+}
+
+function startGame() {
+  showScreen('map');
+}
+
+// ===== HUD =====
+function updateHUD() {
+  document.getElementById('hud-xp').textContent = state.xp;
+  document.getElementById('hud-streak').textContent = state.streak;
+  document.getElementById('hud-wins').textContent = state.wins;
+  // Level
+  let lvl = levels[0];
+  for (const l of levels) { if (state.xp >= l.minXP) lvl = l; }
+  state.level = lvl.name;
+  document.getElementById('hud-level').textContent = lvl.name;
+}
+
+// ===== MAP =====
+function renderMap() {
+  const grid = document.getElementById('realm-grid');
+  grid.innerHTML = '';
+  realms.forEach((realm, i) => {
+    const unlocked = i === 0 || state.completedRealms.has(realms[i-1].id);
+    const completed = state.completedRealms.has(realm.id);
+    const card = document.createElement('div');
+    card.className = 'realm-card' + (completed ? ' completed' : '') + (!unlocked ? ' locked' : '');
+    card.innerHTML = `
+      ${completed ? '<div class="complete-badge">✓ Conquered</div>' : ''}
+      ${!unlocked ? '<span class="lock-icon">🔒</span>' : ''}
+      <span class="realm-icon">${realm.icon}</span>
+      <div class="realm-num">Realm ${i+1}</div>
+      <div class="realm-name">${realm.name}</div>
+      <div class="realm-desc">${realm.desc}</div>
+      <div class="realm-chars">${realm.chars.map(c => `<span class="realm-char-tag">${c}</span>`).join('')}</div>
+    `;
+    if (unlocked) {
+      card.addEventListener('click', () => enterRealm(realm));
+    }
+    grid.appendChild(card);
+  });
+}
+
+// ===== REALM ENTRY =====
+function enterRealm(realm) {
+  state.currentRealm = realm;
+  showLessonFor(realm);
+}
+
+function showLessonFor(realm) {
+  showScreen('lesson');
+  const container = document.getElementById('lesson-content');
+
+  const lessonTemplates = {
+    realm1: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 1 · The Throne Room</div>
+        <div class="lesson-title">👑 The King — uvm_test</div>
+        <p class="lesson-lore">"In the beginning, the King surveys his kingdom. He commands from above, setting the grand strategy of verification, choosing which sequences shall march upon the DUT."</p>
+      </div>
+      <div class="concept-section">
+        <div class="concept-title">⚔️ The King's Role</div>
+        <div class="parchment-box">
+          The <strong style="color:var(--gold)">uvm_test</strong> is the top-level commander of the entire UVM hierarchy. It extends uvm_component and is instantiated by the UVM framework via <code>run_test()</code> in the testbench top module. Every verification campaign begins with the King issuing his royal decree.
+        </div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_test</span> <span class="kw">extends</span> <span class="cl">uvm_test</span>;
+  <span class="fn">`uvm_component_utils</span>(<span class="cl">my_test</span>)
+
+  <span class="cl">my_env</span> env;  <span class="cm">// The King's environment</span>
+
+  <span class="kw">function</span> <span class="kw">void</span> <span class="fn">build_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="kw">super</span>.build_phase(phase);
+    env = <span class="cl">my_env</span>::type_id::create(<span class="str">"env"</span>, <span class="kw">this</span>);
+  <span class="kw">endfunction</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="cl">my_sequence</span> seq = <span class="cl">my_sequence</span>::type_id::create(<span class="str">"seq"</span>);
+    phase.raise_objection(<span class="kw">this</span>);
+    seq.start(env.agent.sequencer);  <span class="cm">// Deploy the Wizard!</span>
+    phase.drop_objection(<span class="kw">this</span>);
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></div>
+      </div>
+      <div class="concept-section">
+        <div class="concept-title">🏰 The UVM Phase Kingdom</div>
+        <div class="tlm-diagram" style="flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+            <div class="tlm-box" style="--box-from:#4B0082;--box-to:#2d0052;--box-border:rgba(155,89,182,0.6);min-width:90px">
+              <span class="tlm-emoji">🔨</span><div class="tlm-name">build</div><div class="tlm-uvm">construct</div>
+            </div>
+            <div class="tlm-arrow">→</div>
+            <div class="tlm-box" style="--box-from:#1a3a6b;--box-to:#0d1f3a;--box-border:rgba(52,152,219,0.6);min-width:90px">
+              <span class="tlm-emoji">🔗</span><div class="tlm-name">connect</div><div class="tlm-uvm">TLM ports</div>
+            </div>
+            <div class="tlm-arrow">→</div>
+            <div class="tlm-box" style="--box-from:#1a6b3a;--box-to:#0d3a1f;--box-border:rgba(46,204,113,0.6);min-width:90px">
+              <span class="tlm-emoji">▶️</span><div class="tlm-name">run</div><div class="tlm-uvm">simulate</div>
+            </div>
+            <div class="tlm-arrow">→</div>
+            <div class="tlm-box" style="--box-from:#6b4a1a;--box-to:#3a270d;--box-border:rgba(243,156,18,0.6);min-width:90px">
+              <span class="tlm-emoji">📋</span><div class="tlm-name">report</div><div class="tlm-uvm">verdict</div>
             </div>
           </div>
         </div>
-        <div class="char-name arya-name">ARYA</div>
-        <div class="char-role">AI VERIFICATION MENTOR</div>
       </div>
-
-      <!-- BUGZILLA -->
-      <div class="character-card" onclick="showNotification('🐛 BUGZILLA DETECTED!', 'Race Condition Bug spotted in your RTL!', '-50 HP')">
-        <div class="char-avatar" style="position:relative;display:flex;align-items:center;justify-content:center;">
-          <!-- BUGZILLA SVG - Monster bug creature -->
-          <svg class="bugzilla-svg" viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bug-body" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#cc2200"/>
-                <stop offset="100%" style="stop-color:#660000"/>
-              </linearGradient>
-              <filter id="bug-glow">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-              </filter>
-            </defs>
-            <!-- Shadow -->
-            <ellipse cx="40" cy="86" rx="22" ry="4" fill="#000" opacity="0.3"/>
-            <!-- Main body -->
-            <ellipse cx="40" cy="58" rx="22" ry="26" fill="url(#bug-body)" opacity="0.95"/>
-            <!-- Body segments -->
-            <line x1="18" y1="50" x2="62" y2="50" stroke="#ff4400" stroke-width="1.5" opacity="0.5"/>
-            <line x1="18" y1="60" x2="62" y2="60" stroke="#ff4400" stroke-width="1.5" opacity="0.5"/>
-            <line x1="18" y1="70" x2="62" y2="70" stroke="#ff4400" stroke-width="1.5" opacity="0.5"/>
-            <!-- Body shine -->
-            <ellipse cx="33" cy="46" rx="8" ry="12" fill="#ff6644" opacity="0.25"/>
-            <!-- Legs left -->
-            <line x1="18" y1="52" x2="4" y2="44" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <line x1="18" y1="60" x2="2" y2="58" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <line x1="18" y1="68" x2="4" y2="76" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <!-- Legs right -->
-            <line x1="62" y1="52" x2="76" y2="44" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <line x1="62" y1="60" x2="78" y2="58" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <line x1="62" y1="68" x2="76" y2="76" stroke="#aa1100" stroke-width="3" stroke-linecap="round"/>
-            <!-- Head -->
-            <ellipse cx="40" cy="28" rx="18" ry="17" fill="#cc3300"/>
-            <!-- Head shine -->
-            <ellipse cx="34" cy="22" rx="6" ry="8" fill="#ff6644" opacity="0.3"/>
-            <!-- Eyes -->
-            <ellipse cx="31" cy="26" rx="8" ry="9" fill="#ffcc00"/>
-            <ellipse cx="49" cy="26" rx="8" ry="9" fill="#ffcc00"/>
-            <ellipse cx="31" cy="26" rx="5" ry="6" fill="#ff3300"/>
-            <ellipse cx="49" cy="26" rx="5" ry="6" fill="#ff3300"/>
-            <ellipse cx="32" cy="25" rx="3" ry="3.5" fill="#220000"/>
-            <ellipse cx="50" cy="25" rx="3" ry="3.5" fill="#220000"/>
-            <!-- Eye shine -->
-            <circle cx="33" cy="23" r="1.5" fill="#fff" opacity="0.9"/>
-            <circle cx="51" cy="23" r="1.5" fill="#fff" opacity="0.9"/>
-            <!-- Angry eyebrows -->
-            <line x1="24" y1="18" x2="36" y2="20" stroke="#880000" stroke-width="3" stroke-linecap="round"/>
-            <line x1="44" y1="20" x2="56" y2="18" stroke="#880000" stroke-width="3" stroke-linecap="round"/>
-            <!-- Mouth/fangs -->
-            <path d="M28,36 Q40,44 52,36" stroke="#880000" stroke-width="2" fill="#660000"/>
-            <polygon points="33,36 35,42 37,36" fill="#fff" opacity="0.9"/>
-            <polygon points="43,36 45,42 47,36" fill="#fff" opacity="0.9"/>
-            <!-- Antennae -->
-            <line x1="33" y1="12" x2="26" y2="2" stroke="#cc3300" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="47" y1="12" x2="54" y2="2" stroke="#cc3300" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="26" cy="2" r="3" fill="#ff6600"/>
-            <circle cx="54" cy="2" r="3" fill="#ff6600"/>
-            <!-- Wings -->
-            <ellipse cx="20" cy="42" rx="14" ry="6" fill="#ff2200" opacity="0.4" transform="rotate(-20,20,42)"/>
-            <ellipse cx="60" cy="42" rx="14" ry="6" fill="#ff2200" opacity="0.4" transform="rotate(20,60,42)"/>
-            <!-- Code glitches on body -->
-            <text x="28" y="58" font-family="monospace" font-size="5" fill="#ff8800" opacity="0.7">X=?</text>
-            <text x="30" y="65" font-family="monospace" font-size="4" fill="#ffcc00" opacity="0.6">ERR</text>
-          </svg>
+      <div class="concept-section">
+        <div class="concept-title">💡 The Factory Scroll</div>
+        <div class="parchment-box">
+          The King uses <strong style="color:var(--gold)">uvm_config_db</strong> to pass configuration to any component below him. This is his royal messenger — he sets values and his subjects retrieve them using <code>uvm_config_db#(type)::get()</code>.
         </div>
-        <div class="char-name bugzilla-name">BUGZILLA</div>
-        <div class="char-role">BUG MONSTER ANTAGONIST</div>
-      </div>
+      </div>`,
 
-      <!-- CHIP MASTER -->
-      <div class="character-card" onclick="showNotification('💜 CHIP MASTER AWAITS', 'Final Boss: Complete all 10 worlds to face him!', 'LEGENDARY CHALLENGE')">
-        <div class="char-avatar" style="position:relative;display:flex;align-items:center;justify-content:center;">
-          <!-- CHIP MASTER SVG - Armored final boss -->
-          <svg class="chipmaster-svg" viewBox="0 0 75 90" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="cm-armor" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#5500cc"/>
-                <stop offset="100%" style="stop-color:#220066"/>
-              </linearGradient>
-              <linearGradient id="cm-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#aa00ff"/>
-                <stop offset="100%" style="stop-color:#0044ff"/>
-              </linearGradient>
-              <linearGradient id="cm-skin" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#d4956a"/>
-                <stop offset="100%" style="stop-color:#aa6640"/>
-              </linearGradient>
-            </defs>
-            <!-- Body armor -->
-            <rect x="16" y="40" width="43" height="34" rx="5" fill="url(#cm-armor)"/>
-            <!-- Chest plate -->
-            <polygon points="22,40 53,40 57,50 18,50" fill="#3300aa" opacity="0.8"/>
-            <!-- Chest core -->
-            <rect x="31" y="43" width="13" height="10" rx="2" fill="#000022"/>
-            <rect x="32" y="44" width="11" height="8" rx="1.5" fill="url(#cm-glow-grad)" opacity="0.8"/>
-            <!-- Chip pattern on chest -->
-            <line x1="34" y1="46" x2="42" y2="46" stroke="#00d4ff" stroke-width="0.8"/>
-            <line x1="34" y1="48" x2="42" y2="48" stroke="#aa00ff" stroke-width="0.8"/>
-            <line x1="34" y1="50" x2="42" y2="50" stroke="#00d4ff" stroke-width="0.8"/>
-            <rect x="35" y="45" width="3" height="2" rx="0.5" fill="#00d4ff" opacity="0.9"/>
-            <rect x="39" y="45" width="3" height="2" rx="0.5" fill="#aa00ff" opacity="0.9"/>
-            <!-- Armor shoulder pads -->
-            <ellipse cx="16" cy="43" rx="7" ry="9" fill="#4400bb" opacity="0.9"/>
-            <ellipse cx="59" cy="43" rx="7" ry="9" fill="#4400bb" opacity="0.9"/>
-            <!-- Shoulder details -->
-            <ellipse cx="16" cy="41" rx="5" ry="6" fill="#6600ff" opacity="0.5"/>
-            <ellipse cx="59" cy="41" rx="5" ry="6" fill="#6600ff" opacity="0.5"/>
-            <!-- Arms -->
-            <rect x="6" y="43" width="11" height="23" rx="5" fill="url(#cm-armor)"/>
-            <rect x="58" y="43" width="11" height="23" rx="5" fill="url(#cm-armor)"/>
-            <!-- Gauntlets -->
-            <rect x="4" y="61" width="13" height="8" rx="4" fill="#220055"/>
-            <rect x="58" y="61" width="13" height="8" rx="4" fill="#220055"/>
-            <!-- Energy fists -->
-            <ellipse cx="10" cy="66" rx="5.5" ry="4" fill="#aa00ff" opacity="0.7"/>
-            <ellipse cx="65" cy="66" rx="5.5" ry="4" fill="#aa00ff" opacity="0.7"/>
-            <!-- Legs -->
-            <rect x="20" y="72" width="13" height="16" rx="4" fill="#330088"/>
-            <rect x="42" y="72" width="13" height="16" rx="4" fill="#330088"/>
-            <!-- Boots -->
-            <rect x="18" y="83" width="16" height="7" rx="3" fill="#220055"/>
-            <rect x="41" y="83" width="16" height="7" rx="3" fill="#220055"/>
-            <!-- Neck -->
-            <rect x="31" y="32" width="13" height="10" rx="4" fill="url(#cm-skin)"/>
-            <!-- Head -->
-            <ellipse cx="37.5" cy="23" rx="15" ry="17" fill="url(#cm-skin)"/>
-            <!-- Helmet/crown -->
-            <path d="M22,20 Q18,6 37.5,4 Q57,6 53,20 Q50,12 37.5,11 Q25,12 22,20Z" fill="#3300aa"/>
-            <!-- Helmet visor -->
-            <rect x="24" y="17" width="27" height="10" rx="4" fill="#000022"/>
-            <rect x="25" y="18" width="25" height="8" rx="3" fill="url(#cm-glow-grad)" opacity="0.6"/>
-            <!-- Eyes through visor -->
-            <ellipse cx="31" cy="22" rx="4" ry="3" fill="#aa00ff" opacity="0.9"/>
-            <ellipse cx="44" cy="22" rx="4" ry="3" fill="#aa00ff" opacity="0.9"/>
-            <circle cx="32" cy="22" r="2" fill="#220044"/>
-            <circle cx="45" cy="22" r="2" fill="#220044"/>
-            <!-- Eye glow dots -->
-            <circle cx="33" cy="21" r="1" fill="#ee88ff"/>
-            <circle cx="46" cy="21" r="1" fill="#ee88ff"/>
-            <!-- Mouth -->
-            <path d="M30,30 Q37.5,34 45,30" stroke="#884466" stroke-width="1.5" fill="none"/>
-            <!-- Crown spikes -->
-            <polygon points="30,11 32,4 34,11" fill="#6600ff"/>
-            <polygon points="36,9 37.5,2 39,9" fill="#aa00ff"/>
-            <polygon points="41,11 43,4 45,11" fill="#6600ff"/>
-            <!-- Chip circuitry decoration -->
-            <rect x="22" y="56" width="6" height="4" rx="1" fill="#aa00ff" opacity="0.5"/>
-            <rect x="47" y="56" width="6" height="4" rx="1" fill="#aa00ff" opacity="0.5"/>
-            <!-- Energy lines -->
-            <line x1="16" y1="54" x2="22" y2="58" stroke="#aa00ff" stroke-width="0.8" opacity="0.6"/>
-            <line x1="59" y1="54" x2="53" y2="58" stroke="#aa00ff" stroke-width="0.8" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="char-name chipmaster-name">CHIP MASTER</div>
-        <div class="char-role">FINAL BOSS · SOC GUARDIAN</div>
+    realm2: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 2 · The Wizard's Tower</div>
+        <div class="lesson-title">🧙 The Wizard — uvm_sequence</div>
+        <p class="lesson-lore">"From his tower, the Wizard crafts arcane scrolls of stimulus — sequence items that embody the transactions sent to the DUT. His body() spell conjures the patterns of verification."</p>
       </div>
+      <div class="concept-section">
+        <div class="concept-title">⚡ Sequence Item — The Wizard's Scroll</div>
+        <div class="code-scroll"><span class="cm">// The scroll (transaction)</span>
+<span class="kw">class</span> <span class="cl">my_seq_item</span> <span class="kw">extends</span> <span class="cl">uvm_sequence_item</span>;
+  <span class="fn">`uvm_object_utils_begin</span>(<span class="cl">my_seq_item</span>)
+    <span class="fn">`uvm_field_int</span>(addr, <span class="cl">UVM_ALL_ON</span>)
+    <span class="fn">`uvm_field_int</span>(data, <span class="cl">UVM_ALL_ON</span>)
+  <span class="fn">`uvm_object_utils_end</span>
 
-    </div>
-  </div>
-</section>
+  <span class="kw">rand</span> logic [7:0] addr;
+  <span class="kw">rand</span> logic [31:0] data;
+  <span class="kw">rand</span> logic rw;  <span class="cm">// 0=write, 1=read</span>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat-item">
-    <span class="stat-value stat-blue" data-count="10">0</span>
-    <span class="stat-label">Game Worlds</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-value stat-purple" data-count="150">0</span>
-    <span class="stat-label">Missions</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-value stat-green" data-count="500">0</span>
-    <span class="stat-label">SV Concepts</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-value stat-pink" data-count="42">0</span>
-    <span class="stat-label">Industry Bugs</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-value stat-cyan" data-count="7">0</span>
-    <span class="stat-label">Career Ranks</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-value stat-blue">24/7</span>
-    <span class="stat-label">AI Mentor</span>
-  </div>
-</div>
+  <span class="cm">// Constraint: valid address range</span>
+  <span class="kw">constraint</span> c_addr { addr inside {[<span class="str">8'h00</span>:<span class="str">8'hFF</span>]}; }
+<span class="kw">endclass</span></div>
+      </div>
+      <div class="concept-section">
+        <div class="concept-title">📜 The Sequence Spell — body() Task</div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_sequence</span> <span class="kw">extends</span> <span class="cl">uvm_sequence</span>#(<span class="cl">my_seq_item</span>);
+  <span class="fn">`uvm_object_utils</span>(<span class="cl">my_sequence</span>)
 
-<!-- WORLDS SECTION -->
-<section id="worlds">
-  <div class="section-header">
-    <span class="section-tag">◈ EXPLORE THE UNIVERSE</span>
-    <h2 class="section-title">Game Worlds</h2>
-    <p class="section-sub">Ten immersive verification worlds, each packed with missions, mini-games, and bosses to defeat.</p>
-  </div>
+  <span class="kw">task</span> <span class="fn">body</span>();
+    <span class="cl">my_seq_item</span> item;
+    <span class="kw">repeat</span>(10) <span class="kw">begin</span>
+      item = <span class="cl">my_seq_item</span>::type_id::create(<span class="str">"item"</span>);
+      start_item(item);     <span class="cm">// Request Messenger's permission</span>
+      item.randomize();     <span class="cm">// Cast the randomization spell</span>
+      finish_item(item);    <span class="cm">// Send to Knight via Messenger</span>
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></div>
+      </div>`,
 
-  <div class="worlds-grid">
-    <!-- World 1 -->
-    <div class="world-card w1" onclick="showNotification('🗡️ WORLD 1 UNLOCKED', 'Digital Logic Kingdom awaits!', '+100 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 01</div>
-      <div class="world-icon">⚡</div>
-      <div class="world-title">Digital Logic Kingdom</div>
-      <div class="world-topics">
-        <span class="topic-chip">Gates</span>
-        <span class="topic-chip">FSM</span>
-        <span class="topic-chip">Counters</span>
-        <span class="topic-chip">Decoder</span>
+    realm3: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 3 · The Messenger's Hall</div>
+        <div class="lesson-title">📯 The Messenger — uvm_sequencer</div>
+        <p class="lesson-lore">"Through the great halls of TLM, the Messenger carries scrolls from the Wizard's tower to the Knight's garrison. His arbitration ensures order amidst the chaos of multiple competing sequences."</p>
       </div>
-      <div class="world-mission"><span class="mission-dot"></span>Fix broken traffic light controller</div>
-    </div>
-    <!-- World 2 -->
-    <div class="world-card w2" onclick="showNotification('🏙️ WORLD 2 UNLOCKED', 'SystemVerilog City loaded!', '+150 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 02</div>
-      <div class="world-icon">🖥</div>
-      <div class="world-title">SystemVerilog City</div>
-      <div class="world-topics">
-        <span class="topic-chip">Data Types</span>
-        <span class="topic-chip">Fork-Join</span>
-        <span class="topic-chip">Mailbox</span>
-        <span class="topic-chip">Events</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Race Condition Hunter mini-game</div>
-    </div>
-    <!-- World 3 -->
-    <div class="world-card w3" onclick="showNotification('👑 WORLD 3 UNLOCKED', 'OOP Kingdom activated!', '+200 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 03</div>
-      <div class="world-icon">🏰</div>
-      <div class="world-title">OOP Kingdom</div>
-      <div class="world-topics">
-        <span class="topic-chip">Classes</span>
-        <span class="topic-chip">Inheritance</span>
-        <span class="topic-chip">Virtual</span>
-        <span class="topic-chip">Polymorphism</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Build verification agents</div>
-    </div>
-    <!-- World 4 -->
-    <div class="world-card w4" onclick="showNotification('🌲 WORLD 4 UNLOCKED', 'Constraint Forest entered!', '+250 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 04</div>
-      <div class="world-icon">🎯</div>
-      <div class="world-title">Constraint Forest</div>
-      <div class="world-topics">
-        <span class="topic-chip">randomize()</span>
-        <span class="topic-chip">soft constraint</span>
-        <span class="topic-chip">randc</span>
-        <span class="topic-chip">dist</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Packet Generator Challenge</div>
-    </div>
-    <!-- World 5 -->
-    <div class="world-card w5" onclick="showNotification('🏆 WORLD 5 UNLOCKED', 'Coverage Valley discovered!', '+300 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 05</div>
-      <div class="world-icon">📊</div>
-      <div class="world-title">Functional Coverage Valley</div>
-      <div class="world-topics">
-        <span class="topic-chip">Covergroup</span>
-        <span class="topic-chip">Coverpoint</span>
-        <span class="topic-chip">Bins</span>
-        <span class="topic-chip">Cross Coverage</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Coverage Treasure Hunt</div>
-    </div>
-    <!-- World 6 -->
-    <div class="world-card w6" onclick="showNotification('🏰 WORLD 6 UNLOCKED', 'Assertions Fortress breached!', '+350 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 06</div>
-      <div class="world-icon">🎯</div>
-      <div class="world-title">Assertions Fortress</div>
-      <div class="world-topics">
-        <span class="topic-chip">SVA</span>
-        <span class="topic-chip">Sequences</span>
-        <span class="topic-chip">Properties</span>
-        <span class="topic-chip">Temporal</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Assertion Sniper mini-game</div>
-    </div>
-    <!-- World 7 -->
-    <div class="world-card w7" onclick="showNotification('🎓 WORLD 7 UNLOCKED', 'UVM Academy enrolled!', '+400 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 07</div>
-      <div class="world-icon">🏛</div>
-      <div class="world-title">UVM Academy</div>
-      <div class="world-topics">
-        <span class="topic-chip">Factory</span>
-        <span class="topic-chip">Config DB</span>
-        <span class="topic-chip">TLM</span>
-        <span class="topic-chip">Sequences</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Build full UVM Environment</div>
-    </div>
-    <!-- World 8 -->
-    <div class="world-card w8" onclick="showNotification('🌆 WORLD 8 UNLOCKED', 'APB Protocol City online!', '+450 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 08</div>
-      <div class="world-icon">📡</div>
-      <div class="world-title">APB Protocol City</div>
-      <div class="world-topics">
-        <span class="topic-chip">APB Signals</span>
-        <span class="topic-chip">Transactions</span>
-        <span class="topic-chip">APB Slave</span>
-        <span class="topic-chip">AMBA</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Verify APB Slave module</div>
-    </div>
-    <!-- World 9 -->
-    <div class="world-card w9" onclick="showNotification('🌌 WORLD 9 UNLOCKED', 'AXI Universe portal open!', '+500 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 09</div>
-      <div class="world-icon">🌐</div>
-      <div class="world-title">AXI Universe</div>
-      <div class="world-topics">
-        <span class="topic-chip">AXI Channels</span>
-        <span class="topic-chip">Burst</span>
-        <span class="topic-chip">Outstanding</span>
-        <span class="topic-chip">Ordering</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Defeat AXI Protocol Monster</div>
-    </div>
-    <!-- World 10 -->
-    <div class="world-card w10" onclick="showNotification('🪐 FINAL WORLD!', 'SoC Verification Planet reached!', '+1000 XP')">
-      <div class="world-glow"></div>
-      <div class="world-number">WORLD 10 · FINAL</div>
-      <div class="world-icon">🚀</div>
-      <div class="world-title">SoC Verification Planet</div>
-      <div class="world-topics">
-        <span class="topic-chip">CDC</span>
-        <span class="topic-chip">Reset Verif.</span>
-        <span class="topic-chip">Power Aware</span>
-        <span class="topic-chip">Cache Verif.</span>
-      </div>
-      <div class="world-mission"><span class="mission-dot"></span>Full SoC Tapeout Challenge</div>
-    </div>
-  </div>
-</section>
-
-<!-- CAREER PATH -->
-<section id="career">
-  <div class="section-header">
-    <span class="section-tag">◈ YOUR JOURNEY</span>
-    <h2 class="section-title">Career Progression Path</h2>
-    <p class="section-sub">Rise through the ranks of the semiconductor industry from intern to Verification Architect.</p>
-  </div>
-  <div class="career-path">
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 01 · ENTRY</div>
-        <div class="career-title-text">Junior Verification Engineer</div>
-        <div class="career-desc">Learn basics of digital logic, SystemVerilog syntax, and write your first testbench.</div>
-      </div>
-      <div class="career-node">🎮</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 02</div>
-        <div class="career-title-text">Graduate Engineer</div>
-        <div class="career-desc">Master OOP concepts, constraint-based randomization, and functional coverage basics.</div>
-      </div>
-      <div class="career-node">⚡</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 03</div>
-        <div class="career-title-text">Verification Engineer</div>
-        <div class="career-desc">Build complete UVM environments, write SVA assertions, and handle protocol verification.</div>
-      </div>
-      <div class="career-node">🛠</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 04</div>
-        <div class="career-title-text">Senior Verification Engineer</div>
-        <div class="career-desc">Lead AMBA protocol verification, debug complex SoC issues, and mentor team members.</div>
-      </div>
-      <div class="career-node">🎯</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 05</div>
-        <div class="career-title-text">Lead Verification Engineer</div>
-        <div class="career-desc">Own verification closure, define coverage plans, and drive quality metrics at chip level.</div>
-      </div>
-      <div class="career-node">👑</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 06</div>
-        <div class="career-title-text">Verification Architect</div>
-        <div class="career-desc">Design verification strategies for full SoC, own CDC, power-aware, and reset plans.</div>
-      </div>
-      <div class="career-node">🏛</div>
-    </div>
-    <div class="career-item">
-      <div class="career-info">
-        <div class="career-level">RANK 07 · LEGENDARY</div>
-        <div class="career-title-text">SoC Verification Director</div>
-        <div class="career-desc">The pinnacle. Guide entire silicon programs to tapeout. Defeat Chip Master. Become legend.</div>
-      </div>
-      <div class="career-node" style="border-color:#ffd700;box-shadow:0 0 30px #ffd700;">🌟</div>
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard">
-  <div class="section-header">
-    <span class="section-tag">◈ PLAYER HUD</span>
-    <h2 class="section-title">Mission Dashboard</h2>
-    <p class="section-sub">Track your XP, coverage, active quests, and mini-games from your personal command center.</p>
-  </div>
-  <div class="dashboard-grid">
-    <!-- Sidebar -->
-    <div class="dash-sidebar">
-      <!-- Player Card -->
-      <div class="player-card">
-        <div class="player-avatar-wrap">
-          <div class="player-avatar-ring"></div>
-          <div class="player-avatar-img">
-            <svg width="70" height="80" viewBox="0 0 70 80" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="pl-skin" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#c8854a"/>
-                  <stop offset="100%" style="stop-color:#a06030"/>
-                </linearGradient>
-                <linearGradient id="pl-suit" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#003366"/>
-                  <stop offset="100%" style="stop-color:#001133"/>
-                </linearGradient>
-              </defs>
-              <!-- Body -->
-              <rect x="16" y="40" width="38" height="32" rx="4" fill="url(#pl-suit)"/>
-              <!-- Badge -->
-              <rect x="28" y="44" width="14" height="10" rx="2" fill="#00d4ff" opacity="0.3"/>
-              <text x="30" y="52" font-family="monospace" font-size="5" fill="#00d4ff">VE</text>
-              <!-- Arms -->
-              <rect x="8" y="40" width="10" height="20" rx="4" fill="url(#pl-suit)"/>
-              <rect x="52" y="40" width="10" height="20" rx="4" fill="url(#pl-suit)"/>
-              <!-- Hands -->
-              <ellipse cx="13" cy="62" rx="5" ry="4" fill="url(#pl-skin)"/>
-              <ellipse cx="57" cy="62" rx="5" ry="4" fill="url(#pl-skin)"/>
-              <!-- Legs -->
-              <rect x="19" y="70" width="12" height="10" rx="3" fill="#002244"/>
-              <rect x="39" y="70" width="12" height="10" rx="3" fill="#002244"/>
-              <!-- Neck -->
-              <rect x="29" y="33" width="12" height="9" rx="4" fill="url(#pl-skin)"/>
-              <!-- Head -->
-              <ellipse cx="35" cy="24" rx="14" ry="16" fill="url(#pl-skin)"/>
-              <!-- Hair -->
-              <path d="M21,21 Q19,8 35,7 Q51,8 49,21 Q46,13 35,12 Q24,13 21,21Z" fill="#1a0a00"/>
-              <!-- Eyes -->
-              <ellipse cx="29" cy="23" rx="3" ry="3" fill="#fff"/>
-              <ellipse cx="41" cy="23" rx="3" ry="3" fill="#fff"/>
-              <ellipse cx="29" cy="23" rx="1.5" ry="2" fill="#3366cc"/>
-              <ellipse cx="41" cy="23" rx="1.5" ry="2" fill="#3366cc"/>
-              <circle cx="29.5" cy="22" r="0.8" fill="#fff"/>
-              <circle cx="41.5" cy="22" r="0.8" fill="#fff"/>
-              <!-- Mouth -->
-              <path d="M28,31 Q35,35 42,31" stroke="#a06040" stroke-width="1.5" fill="none"/>
-              <!-- Nose -->
-              <path d="M33,27 Q35,29 37,27" stroke="#a06040" stroke-width="1" fill="none"/>
-            </svg>
+      <div class="concept-section">
+        <div class="concept-title">🔗 The Sacred TLM Handshake</div>
+        <div class="tlm-diagram">
+          <div class="tlm-box" style="--box-from:#4B0082;--box-to:#2d0052;--box-border:rgba(155,89,182,0.6)">
+            <span class="tlm-emoji">🧙</span><div class="tlm-name">Wizard</div><div class="tlm-uvm">start_item()<br>finish_item()</div>
           </div>
-        </div>
-        <div class="player-name">Riya Sharma</div>
-        <div class="player-rank">VERIFICATION ENGINEER · LVL 3</div>
-        <div class="player-stats-grid">
-          <div class="pstat">
-            <span class="pstat-val stat-blue">2350</span>
-            <span class="pstat-lbl">XP TOTAL</span>
+          <div class="tlm-arrow">→</div>
+          <div class="tlm-box" style="--box-from:#1a1a6b;--box-to:#0d0d3a;--box-border:rgba(100,100,219,0.6)">
+            <span class="tlm-emoji">📯</span><div class="tlm-name">Messenger</div><div class="tlm-uvm">arbitrates<br>queues</div>
           </div>
-          <div class="pstat">
-            <span class="pstat-val stat-green">68%</span>
-            <span class="pstat-lbl">COVERAGE</span>
-          </div>
-          <div class="pstat">
-            <span class="pstat-val" style="color:#ffd700">42</span>
-            <span class="pstat-lbl">COINS</span>
-          </div>
-          <div class="pstat">
-            <span class="pstat-val stat-pink">13</span>
-            <span class="pstat-lbl">BUGS FOUND</span>
+          <div class="tlm-arrow">→</div>
+          <div class="tlm-box" style="--box-from:#6b1a1a;--box-to:#3a0d0d;--box-border:rgba(231,76,60,0.6)">
+            <span class="tlm-emoji">⚔️</span><div class="tlm-name">Knight</div><div class="tlm-uvm">get_next_item()<br>item_done()</div>
           </div>
         </div>
       </div>
-      <!-- Skills -->
-      <div class="skills-card">
-        <div class="skills-title">SKILL MATRIX</div>
-        <div class="skill-row">
-          <span class="skill-name">SystemVerilog</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%;background:linear-gradient(90deg,#00d4ff,#00fff7)"></div></div>
-          <span class="skill-pct stat-blue">75%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">UVM</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:45%;background:linear-gradient(90deg,#b400ff,#7700ff)"></div></div>
-          <span class="skill-pct stat-purple">45%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">Assertions</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%;background:linear-gradient(90deg,#ff00aa,#aa0066)"></div></div>
-          <span class="skill-pct stat-pink">60%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">Coverage</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:68%;background:linear-gradient(90deg,#00ff88,#00aa55)"></div></div>
-          <span class="skill-pct stat-green">68%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">AMBA/AXI</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:30%;background:linear-gradient(90deg,#ff9900,#cc6600)"></div></div>
-          <span class="skill-pct" style="color:#ff9900">30%</span>
-        </div>
-        <div class="skill-row">
-          <span class="skill-name">SoC Verif.</span>
-          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:20%;background:linear-gradient(90deg,#ff4444,#aa2222)"></div></div>
-          <span class="skill-pct" style="color:#ff4444">20%</span>
-        </div>
+      <div class="concept-section">
+        <div class="concept-title">⚔️ The Knight's Driver Code</div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_driver</span> <span class="kw">extends</span> <span class="cl">uvm_driver</span>#(<span class="cl">my_seq_item</span>);
+  <span class="fn">`uvm_component_utils</span>(<span class="cl">my_driver</span>)
+
+  <span class="kw">virtual</span> <span class="cl">my_if</span> vif;  <span class="cm">// The battlefield interface</span>
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="cl">my_seq_item</span> req;
+    <span class="kw">forever begin</span>
+      seq_item_port.get_next_item(req);  <span class="cm">// Request from Messenger</span>
+      drive_transaction(req);            <span class="cm">// Drive DUT signals</span>
+      seq_item_port.item_done();         <span class="cm">// Signal completion</span>
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+
+  <span class="kw">task</span> <span class="fn">drive_transaction</span>(<span class="cl">my_seq_item</span> req);
+    @(posedge vif.clk);
+    vif.addr <= req.addr;
+    vif.data <= req.data;
+    vif.valid <= 1'b1;
+    @(posedge vif.clk);
+    vif.valid <= 1'b0;
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></div>
+      </div>`,
+
+    realm4: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 4 · The Spy's Observatory</div>
+        <div class="lesson-title">🕵️ The Spy — uvm_monitor</div>
+        <p class="lesson-lore">"From the shadows, the Spy watches all. He never interferes, never touches — only observes. His analysis port broadcasts intelligence to both the Judge and the Archivist simultaneously."</p>
       </div>
-    </div>
+      <div class="concept-section">
+        <div class="concept-title">👁 The Monitor — Pure Passive Observer</div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_monitor</span> <span class="kw">extends</span> <span class="cl">uvm_monitor</span>;
+  <span class="fn">`uvm_component_utils</span>(<span class="cl">my_monitor</span>)
 
-    <!-- Main -->
-    <div class="dash-main">
-      <!-- Active Quest -->
-      <div class="active-quest-card">
-        <div class="quest-header">
-          <span class="quest-tag">ACTIVE QUEST</span>
-          <span class="quest-reward">🏆 +300 XP · 15 COINS</span>
-        </div>
-        <div class="quest-title-text">Debug the UVM Config DB Connection Issue</div>
-        <div class="quest-desc">Your UVM environment's config_db::get() is failing silently. The virtual interface handle is not being passed correctly to the driver. Find the bug and fix the hierarchical path string.</div>
+  <span class="cm">// The Spy's broadcast network</span>
+  <span class="cl">uvm_analysis_port</span>#(<span class="cl">my_seq_item</span>) ap;
 
-        <!-- Code snippet -->
-        <div class="code-snippet">
-<span class="cm">// UVM Environment - config_db issue</span>
-<span class="kw">class</span> <span class="cl">my_env</span> <span class="kw">extends</span> <span class="cl">uvm_env</span>;
-  <span class="cl">my_agent</span> agent;
-  <span class="kw">virtual</span> <span class="cl">dut_if</span> vif;
-
-  <span class="kw">function void</span> <span class="fn">build_phase</span>(<span class="cl">uvm_phase</span> phase);
-    <span class="kw">super</span>.build_phase(phase);
-    <span class="cm">// ❌ BUG: Wrong path string!</span>
-    <span class="kw">if</span>(!uvm_config_db#(<span class="kw">virtual</span> <span class="cl">dut_if</span>)::<span class="fn">get</span>(
-      <span class="kw">this</span>, <span class="str">"uvm_test_top.env"</span>, <span class="str">"vif"</span>, vif))
-      <span class="fn">`uvm_fatal</span>(<span class="str">"CFG"</span>, <span class="str">"No VIF!"</span>)
+  <span class="kw">function</span> <span class="kw">void</span> <span class="fn">build_phase</span>(<span class="cl">uvm_phase</span> phase);
+    ap = <span class="kw">new</span>(<span class="str">"ap"</span>, <span class="kw">this</span>);  <span class="cm">// Create broadcast port</span>
   <span class="kw">endfunction</span>
-<span class="kw">endclass</span>
-        </div>
 
-        <div class="quest-progress-row">
-          <span class="quest-progress-label">PROGRESS</span>
-          <div class="quest-progress-bar"><div class="quest-progress-fill"></div></div>
-          <span style="font-family:'Share Tech Mono';font-size:0.65rem;color:var(--neon-cyan);">65%</span>
-        </div>
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="cl">my_seq_item</span> trans;
+    <span class="kw">forever begin</span>
+      @(posedge vif.clk);
+      <span class="kw">if</span> (vif.valid) <span class="kw">begin</span>
+        trans = <span class="cl">my_seq_item</span>::type_id::create(<span class="str">"trans"</span>);
+        trans.addr = vif.addr;  <span class="cm">// Capture — never drive!</span>
+        trans.data = vif.data;
+        ap.write(trans);  <span class="cm">// Broadcast to all subscribers</span>
+      <span class="kw">end</span>
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></div>
+      </div>`,
+
+    realm5: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 5 · The Hall of Judgment</div>
+        <div class="lesson-title">⚖️ The Judge — uvm_scoreboard</div>
+        <p class="lesson-lore">"In the grand Hall of Judgment, the Judge weighs actual DUT outputs against expected values from the reference model. His verdict — PASS or FAIL — determines the fate of the design."</p>
       </div>
+      <div class="concept-section">
+        <div class="concept-title">⚖️ The Scoreboard Architecture</div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_scoreboard</span> <span class="kw">extends</span> <span class="cl">uvm_scoreboard</span>;
+  <span class="fn">`uvm_component_utils</span>(<span class="cl">my_scoreboard</span>)
 
-      <!-- Mini Games -->
-      <div>
-        <div style="font-family:'Orbitron';font-size:0.75rem;font-weight:700;color:var(--neon-purple);letter-spacing:2px;margin-bottom:12px;">MINI GAMES</div>
-        <div class="minigames-grid">
-          <div class="minigame-card" onclick="showNotification('🏃 RACE CONDITION HUNTER', 'Find all fork-join bugs!', '+200 XP')">
-            <div class="mg-icon">⚡</div>
-            <div class="mg-title">RACE HUNTER</div>
-            <div class="mg-desc">Identify concurrency issues in fork-join blocks</div>
-          </div>
-          <div class="minigame-card" onclick="showNotification('📦 PACKET GENERATOR', 'Generate legal random packets!', '+180 XP')">
-            <div class="mg-icon">📦</div>
-            <div class="mg-title">PACKET GEN</div>
-            <div class="mg-desc">Create valid constrained random transactions</div>
-          </div>
-          <div class="minigame-card" onclick="showNotification('🎯 ASSERTION SNIPER', 'Catch hidden protocol bugs!', '+250 XP')">
-            <div class="mg-icon">🎯</div>
-            <div class="mg-title">ASSERT SNIPER</div>
-            <div class="mg-desc">Write SVA to catch timing violations</div>
-          </div>
-          <div class="minigame-card" onclick="showNotification('💎 COVERAGE HUNT', 'Reach 100% coverage!', '+300 XP')">
-            <div class="mg-icon">💎</div>
-            <div class="mg-title">COV TREASURE</div>
-            <div class="mg-desc">Fill coverage bins across all scenarios</div>
-          </div>
-          <div class="minigame-card" onclick="showNotification('🏗️ ENV BUILDER', 'Assemble UVM components!', '+350 XP')">
-            <div class="mg-icon">🏗</div>
-            <div class="mg-title">ENV BUILDER</div>
-            <div class="mg-desc">Drag & drop UVM environment pieces</div>
-          </div>
-          <div class="minigame-card" onclick="showNotification('🎤 INTERVIEW ARENA', 'NVIDIA asking about AXI!', '+100 XP')">
-            <div class="mg-icon">🎤</div>
-            <div class="mg-title">INTERVIEW ARENA</div>
-            <div class="mg-desc">NVIDIA · AMD · Intel · Qualcomm · Apple</div>
-          </div>
-        </div>
+  <span class="cm">// Two FIFOs: expected (from predictor) + actual (from monitor)</span>
+  <span class="cl">uvm_tlm_analysis_fifo</span>#(<span class="cl">my_seq_item</span>) expected_fifo;
+  <span class="cl">uvm_tlm_analysis_fifo</span>#(<span class="cl">my_seq_item</span>) actual_fifo;
+
+  <span class="kw">task</span> <span class="fn">run_phase</span>(<span class="cl">uvm_phase</span> phase);
+    <span class="cl">my_seq_item</span> exp_item, act_item;
+    <span class="kw">forever begin</span>
+      expected_fifo.get(exp_item);
+      actual_fifo.get(act_item);
+      <span class="kw">if</span> (exp_item.data !== act_item.data)
+        <span class="fn">\`uvm_error</span>(<span class="str">"SB"</span>, <span class="str">$sformatf("MISMATCH! exp=%0h act=%0h"</span>,
+                    exp_item.data, act_item.data))
+      <span class="kw">else</span>
+        <span class="fn">\`uvm_info</span>(<span class="str">"SB"</span>, <span class="str">"MATCH!"</span>, <span class="cl">UVM_HIGH</span>)
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span></div>
+      </div>`,
+
+    realm6: `
+      <div class="lesson-header">
+        <div class="lesson-chapter">Realm 6 · The Archive Library</div>
+        <div class="lesson-title">📚 The Archivist — Functional Coverage</div>
+        <p class="lesson-lore">"In the great Library, the Archivist records every tested scenario. Without his records, the King cannot know if all corners of the design have been explored. Coverage closure is the final seal of verification."</p>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="concept-section">
+        <div class="concept-title">📋 The Coverage Spellbook</div>
+        <div class="code-scroll"><span class="kw">class</span> <span class="cl">my_coverage</span> <span class="kw">extends</span> <span class="cl">uvm_subscriber</span>#(<span class="cl">my_seq_item</span>);
+  <span class="fn">`uvm_component_utils</span>(<span class="cl">my_coverage</span>)
 
-<!-- AI MENTOR SECTION -->
-<section id="ai-mentor">
-  <div class="section-header">
-    <span class="section-tag">◈ INTELLIGENCE CORE</span>
-    <h2 class="section-title">Arya · AI Verification Mentor</h2>
-    <p class="section-sub">Ask Arya anything about SystemVerilog, UVM, or debugging. She's powered by real AI.</p>
-  </div>
-  <div class="mentor-wrap">
-    <div class="mentor-chat">
-      <div class="chat-header">
-        <div class="arya-chat-avatar">
-          <svg width="32" height="36" viewBox="0 0 70 80" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ac-skin" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#c8854a"/>
-                <stop offset="100%" stop-color="#a06030"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="35" cy="25" rx="13" ry="15" fill="url(#ac-skin)"/>
-            <path d="M22,22 Q20,8 35,7 Q50,8 48,22 Q45,14 35,13 Q25,14 22,22Z" fill="#1a0066"/>
-            <rect x="22" y="20" width="26" height="7" rx="3" fill="#001133" opacity="0.8"/>
-            <rect x="23" y="21" width="24" height="5" rx="2.5" fill="#00aaff" opacity="0.4"/>
-            <ellipse cx="29" cy="23.5" rx="2.5" ry="2" fill="#00d4ff" opacity="0.9"/>
-            <ellipse cx="41" cy="23.5" rx="2.5" ry="2" fill="#00d4ff" opacity="0.9"/>
-            <path d="M28,31 Q35,35 42,31" stroke="#a06040" stroke-width="1.5" fill="none"/>
-            <rect x="16" y="38" width="38" height="28" rx="4" fill="#003366"/>
-            <rect x="10" y="38" width="8" height="18" rx="4" fill="#003366"/>
-            <rect x="52" y="38" width="8" height="18" rx="4" fill="#003366"/>
-          </svg>
-        </div>
-        <div>
-          <div class="arya-chat-name">ARYA · AI MENTOR</div>
-          <div class="arya-status">ONLINE · VERIFICATION INTELLIGENCE ACTIVE</div>
-        </div>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="msg msg-arya">Hello, Verification Engineer! 👋 I'm Arya, your AI mentor. I can explain SystemVerilog concepts, help you debug UVM environments, write assertions, and prepare for semiconductor interviews. What would you like to learn today?</div>
-        <div class="msg msg-user">What is UVM Config DB?</div>
-        <div class="msg msg-arya">Great question! <code style="color:var(--neon-cyan)">uvm_config_db</code> is a global database in UVM used to pass configuration objects—especially virtual interfaces—between test layers and components. You use <code style="color:var(--neon-cyan)">set()</code> in the test and <code style="color:var(--neon-cyan)">get()</code> in the component. The key is matching the exact hierarchical path string! A mismatch causes silent failures. Want a code example?</div>
-        <div class="msg msg-user">Explain SVA sequences</div>
-        <div class="msg msg-arya">SVA Sequences define ordered relationships between signals over clock cycles. Example: <code style="color:var(--neon-green)">##1</code> means "next cycle", <code style="color:var(--neon-green)">##[1:3]</code> means "1 to 3 cycles later". You chain signals with <code style="color:var(--neon-green)">##</code>, <code style="color:var(--neon-green)">|->
-</code>, and <code style="color:var(--neon-green)">|=></code> operators. They're the building blocks of SVA properties! 🎯</div>
-      </div>
-      <div class="chat-input-row">
-        <input class="chat-input" id="chatInput" type="text" placeholder="Ask Arya about SystemVerilog, UVM, AMBA..." />
-        <button class="chat-send" onclick="sendMessage()">ASK ARYA</button>
-      </div>
-    </div>
+  <span class="cl">my_seq_item</span> trans;
 
-    <div class="mentor-character-display">
-      <div class="mentor-hologram">
-        <div class="mentor-ring-outer"></div>
-        <div class="mentor-ring-mid"></div>
-        <div class="mentor-ring-inner"></div>
-        <svg width="120" height="150" viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg" style="animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 20px #00d4ff)">
-          <defs>
-            <linearGradient id="ms-skin" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#c8854a"/>
-              <stop offset="100%" stop-color="#a06030"/>
-            </linearGradient>
-            <linearGradient id="ms-suit" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0099cc"/>
-              <stop offset="100%" stop-color="#6600cc"/>
-            </linearGradient>
-          </defs>
-          <rect x="20" y="42" width="30" height="32" rx="4" fill="url(#ms-suit)" opacity="0.95"/>
-          <line x1="35" y1="44" x2="35" y2="72" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
-          <rect x="28" y="48" width="6" height="8" rx="2" fill="#00d4ff" opacity="0.5"/>
-          <rect x="36" y="48" width="6" height="8" rx="2" fill="#00d4ff" opacity="0.5"/>
-          <polyline points="22,56 27,56 27,60 33,60" stroke="#00fff7" stroke-width="0.8" fill="none" opacity="0.7"/>
-          <polyline points="48,56 43,56 43,60 37,60" stroke="#00fff7" stroke-width="0.8" fill="none" opacity="0.7"/>
-          <rect x="10" y="42" width="11" height="22" rx="5" fill="url(#ms-suit)" opacity="0.9"/>
-          <rect x="49" y="42" width="11" height="22" rx="5" fill="url(#ms-suit)" opacity="0.9"/>
-          <ellipse cx="15.5" cy="66" rx="5.5" ry="4" fill="url(#ms-skin)"/>
-          <ellipse cx="54.5" cy="66" rx="5.5" ry="4" fill="url(#ms-skin)"/>
-          <rect x="22" y="72" width="11" height="16" rx="4" fill="#0055aa" opacity="0.9"/>
-          <rect x="37" y="72" width="11" height="16" rx="4" fill="#0055aa" opacity="0.9"/>
-          <rect x="20" y="84" width="14" height="6" rx="3" fill="#003377"/>
-          <rect x="36" y="84" width="14" height="6" rx="3" fill="#003377"/>
-          <rect x="29" y="34" width="12" height="10" rx="4" fill="url(#ms-skin)"/>
-          <ellipse cx="35" cy="27" rx="14" ry="16" fill="url(#ms-skin)"/>
-          <path d="M21,22 Q18,10 35,8 Q52,10 49,22 Q45,14 35,13 Q25,14 21,22Z" fill="#1a0066" opacity="0.9"/>
-          <rect x="19" y="20" width="4" height="14" rx="2" fill="#00d4ff" opacity="0.8"/>
-          <rect x="47" y="20" width="4" height="14" rx="2" fill="#00d4ff" opacity="0.8"/>
-          <rect x="19" y="20" width="32" height="3" rx="1.5" fill="#0099cc" opacity="0.7"/>
-          <rect x="26" y="24" width="18" height="7" rx="3" fill="#001133" opacity="0.85"/>
-          <rect x="27" y="25" width="16" height="5" rx="2.5" fill="#00aaff" opacity="0.4"/>
-          <ellipse cx="30" cy="27.5" rx="3" ry="2.5" fill="#00d4ff" opacity="0.9"/>
-          <ellipse cx="40" cy="27.5" rx="3" ry="2.5" fill="#00d4ff" opacity="0.9"/>
-          <path d="M30,35 Q35,38 40,35" stroke="#a06040" stroke-width="1.5" fill="none"/>
-          <circle cx="35" cy="18" r="1.5" fill="#00fff7" opacity="0.8"/>
-        </svg>
-      </div>
-      <div style="font-family:'Orbitron';font-size:1rem;font-weight:700;color:var(--neon-blue);margin-bottom:8px;">ARYA</div>
-      <div style="font-family:'Share Tech Mono';font-size:0.65rem;color:var(--text-muted);letter-spacing:2px;margin-bottom:16px;">AI VERIFICATION INTELLIGENCE</div>
-      <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;max-width:240px;margin:0 auto;">Powered by advanced AI · Explains concepts · Generates quizzes · Reviews your code · Simulates interviews</div>
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="section-header">
-    <span class="section-tag">◈ HALL OF FAME</span>
-    <h2 class="section-title">Achievements</h2>
-    <p class="section-sub">Unlock legendary titles by mastering verification skills and defeating challenges.</p>
-  </div>
-  <div class="achievements-grid">
-    <div class="achievement-card" onclick="showNotification('🏆 ACHIEVEMENT!', 'Fork Join Master unlocked!', '+500 XP')">
-      <span class="ach-icon">⚡</span>
-      <div class="ach-name">Fork Join Master</div>
-      <div class="ach-desc">Complete all concurrency challenges without a single race condition</div>
-      <span class="ach-xp">+500 XP</span>
-    </div>
-    <div class="achievement-card" onclick="showNotification('🏆 ACHIEVEMENT!', 'Constraint Wizard earned!', '+400 XP')">
-      <span class="ach-icon">🎯</span>
-      <div class="ach-name">Constraint Wizard</div>
-      <div class="ach-desc">Generate 1000 valid constrained random packets in a single session</div>
-      <span class="ach-xp">+400 XP</span>
-    </div>
-    <div class="achievement-card" onclick="showNotification('🏆 ACHIEVEMENT!', 'Coverage Hunter earned!', '+600 XP')">
-      <span class="ach-icon">💎</span>
-      <div class="ach-name">Coverage Hunter</div>
-      <div class="ach-desc">Achieve 100% functional coverage on World 5 with zero ghost bins</div>
-      <span class="ach-xp">+600 XP</span>
-    </div>
-    <div class="achievement-card" onclick="showNotification('🏆 ACHIEVEMENT!', 'Assertion Assassin earned!', '+550 XP')">
-      <span class="ach-icon">🎯</span>
-      <div class="ach-name">Assertion Assassin</div>
-      <div class="ach-desc">Write 50 SVA assertions that catch real protocol violations in simulation</div>
-      <span class="ach-xp">+550 XP</span>
-    </div>
-    <div class="achievement-card locked">
-      <span class="ach-icon">🏛</span>
-      <div class="ach-name">UVM Architect</div>
-      <div class="ach-desc">Build a complete 10-component UVM environment from scratch</div>
-      <span class="ach-xp">+700 XP · LOCKED</span>
-    </div>
-    <div class="achievement-card locked">
-      <span class="ach-icon">🌐</span>
-      <div class="ach-name">AXI Champion</div>
-      <div class="ach-desc">Defeat the AXI Protocol Monster boss without losing any coverage</div>
-      <span class="ach-xp">+800 XP · LOCKED</span>
-    </div>
-    <div class="achievement-card locked">
-      <span class="ach-icon">🚀</span>
-      <div class="ach-name">SoC Hero</div>
-      <div class="ach-desc">Successfully sign off a complete SoC and reach Tapeout City</div>
-      <span class="ach-xp">+1500 XP · LOCKED</span>
-    </div>
-    <div class="achievement-card locked">
-      <span class="ach-icon">🌟</span>
-      <div class="ach-name">Legendary Architect</div>
-      <div class="ach-desc">Defeat Chip Master, achieve 100% all-world coverage, reach Director rank</div>
-      <span class="ach-xp">+5000 XP · LOCKED</span>
-    </div>
-  </div>
-</section>
-
-<!-- LEADERBOARD -->
-<section id="leaderboard">
-  <div class="section-header">
-    <span class="section-tag">◈ GLOBAL RANKINGS</span>
-    <h2 class="section-title">Leaderboard</h2>
-    <p class="section-sub">Top verification engineers from the SiliconVerse universe.</p>
-  </div>
-  <div class="leaderboard-wrap">
-    <div class="lb-header">
-      <span>#</span>
-      <span>ENGINEER</span>
-      <span style="text-align:center">XP</span>
-      <span style="text-align:center">COVERAGE</span>
-      <span style="text-align:center">BUGS</span>
-    </div>
-    <div class="lb-row" onclick="showNotification('👑 LEGEND!', 'Kiran V is the top ranked player!', 'RANK #1')">
-      <span class="lb-rank rank-1">01</span>
-      <div class="lb-player">
-        <div class="lb-avatar">KV</div>
-        <div>
-          <div class="lb-name">Kiran Venkat</div>
-          <div class="lb-role">SOC VERIFICATION DIRECTOR</div>
-        </div>
-      </div>
-      <span class="lb-xp">48,500</span>
-      <span class="lb-cov">99%</span>
-      <span class="lb-bugs">512</span>
-    </div>
-    <div class="lb-row" onclick="showNotification('🥈 RANK 2', 'Mei Chen is the 2nd ranked player!', '')">
-      <span class="lb-rank rank-2">02</span>
-      <div class="lb-player">
-        <div class="lb-avatar">MC</div>
-        <div>
-          <div class="lb-name">Mei Chen</div>
-          <div class="lb-role">VERIFICATION ARCHITECT</div>
-        </div>
-      </div>
-      <span class="lb-xp">41,200</span>
-      <span class="lb-cov">97%</span>
-      <span class="lb-bugs">389</span>
-    </div>
-    <div class="lb-row" onclick="showNotification('🥉 RANK 3', 'Arjun K is 3rd!', '')">
-      <span class="lb-rank rank-3">03</span>
-      <div class="lb-player">
-        <div class="lb-avatar">AK</div>
-        <div>
-          <div class="lb-name">Arjun Krishnan</div>
-          <div class="lb-role">LEAD VERIFICATION ENG.</div>
-        </div>
-      </div>
-      <span class="lb-xp">36,750</span>
-      <span class="lb-cov">94%</span>
-      <span class="lb-bugs">301</span>
-    </div>
-    <div class="lb-row">
-      <span class="lb-rank" style="color:var(--text-muted)">04</span>
-      <div class="lb-player">
-        <div class="lb-avatar">SA</div>
-        <div>
-          <div class="lb-name">Sara Al-Rashid</div>
-          <div class="lb-role">SENIOR VERIFICATION ENG.</div>
-        </div>
-      </div>
-      <span class="lb-xp">29,100</span>
-      <span class="lb-cov">88%</span>
-      <span class="lb-bugs">224</span>
-    </div>
-    <div class="lb-row">
-      <span class="lb-rank" style="color:var(--text-muted)">05</span>
-      <div class="lb-player">
-        <div class="lb-avatar">TN</div>
-        <div>
-          <div class="lb-name">Tanaka Noboru</div>
-          <div class="lb-role">VERIFICATION ENGINEER</div>
-        </div>
-      </div>
-      <span class="lb-xp">22,400</span>
-      <span class="lb-cov">82%</span>
-      <span class="lb-bugs">178</span>
-    </div>
-    <div class="lb-row current-user">
-      <span class="lb-rank" style="color:var(--neon-blue)">12</span>
-      <div class="lb-player">
-        <div class="lb-avatar" style="background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));border-color:var(--neon-blue);">RS</div>
-        <div>
-          <div class="lb-name" style="color:var(--neon-cyan)">Riya Sharma <span style="font-size:0.6rem;color:var(--neon-blue)">(YOU)</span></div>
-          <div class="lb-role">VERIFICATION ENGINEER</div>
-        </div>
-      </div>
-      <span class="lb-xp">2,350</span>
-      <span class="lb-cov">68%</span>
-      <span class="lb-bugs">13</span>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features">
-  <div class="section-header">
-    <span class="section-tag">◈ PLATFORM FEATURES</span>
-    <h2 class="section-title">Everything You Need</h2>
-    <p class="section-sub">A complete semiconductor verification learning platform built for the modern engineer.</p>
-  </div>
-  <div class="features-grid">
-    <div class="feature-card" onclick="showNotification('💻 CODE ARENA', 'Embedded editor launching!', '+0 XP')">
-      <div class="feature-icon">💻</div>
-      <div class="feature-title">Coding Arena</div>
-      <div class="feature-desc">Write SystemVerilog and UVM directly in the browser with syntax highlighting, auto-checking, and an AI hint system.</div>
-    </div>
-    <div class="feature-card" onclick="showNotification('📊 WAVEFORM VIEWER', 'Debug simulator ready!', '+0 XP')">
-      <div class="feature-icon">📊</div>
-      <div class="feature-title">Debug Simulator</div>
-      <div class="feature-desc">Interactive waveform viewer to learn timing diagrams, identify protocol violations, and master debug techniques.</div>
-    </div>
-    <div class="feature-card" onclick="showNotification('🐛 BUG HUNT', 'Scanning for hidden bugs!', '+0 XP')">
-      <div class="feature-icon">🐛</div>
-      <div class="feature-title">Bug Hunt Mode</div>
-      <div class="feature-desc">Find real bugs hidden inside RTL, testbenches, assertions, and UVM environments — just like in industry.</div>
-    </div>
-    <div class="feature-card" onclick="showNotification('🎤 INTERVIEW', 'NVIDIA interview starting!', '+0 XP')">
-      <div class="feature-icon">🎤</div>
-      <div class="feature-title">Interview Arena</div>
-      <div class="feature-desc">Practice real semiconductor interview questions from NVIDIA, AMD, Intel, Qualcomm, and Apple. Easy · Medium · Hard.</div>
-    </div>
-    <div class="feature-card" onclick="showNotification('🤖 AI MENTOR', 'Arya is ready!', '+0 XP')">
-      <div class="feature-icon">🤖</div>
-      <div class="feature-title">AI Mentor (Arya)</div>
-      <div class="feature-desc">Real AI that explains concepts, generates quizzes, reviews your code, gives debugging hints, and simulates interviewers.</div>
-    </div>
-    <div class="feature-card" onclick="showNotification('📱 MOBILE', 'Playing on the go!', '+0 XP')">
-      <div class="feature-icon">📱</div>
-      <div class="feature-title">Mobile Responsive</div>
-      <div class="feature-desc">Play and learn anywhere. Full mobile experience with touch-friendly controls and dark mode.</div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">SiliconVerse</div>
-  <div class="footer-tagline">THE VERIFICATION ODYSSEY · BUILT FOR THE NEXT GENERATION OF CHIP ENGINEERS</div>
-  <div class="footer-links">
-    <a href="#">About</a>
-    <a href="#">Careers</a>
-    <a href="#">Blog</a>
-    <a href="#">Documentation</a>
-    <a href="#">Community</a>
-    <a href="#">Privacy</a>
-    <a href="#">Terms</a>
-  </div>
-  <div class="footer-copy">© 2025 SILICONVERSE · ALL RIGHTS RESERVED · BUILT WITH ❤️ FOR SEMICONDUCTOR ENGINEERS</div>
-</footer>
-
-<!-- NOTIFICATION -->
-<div class="notification" id="notification">
-  <div class="notif-title" id="notifTitle">ACHIEVEMENT UNLOCKED</div>
-  <div class="notif-msg" id="notifMsg">Keep playing to unlock more!</div>
-  <div class="notif-xp" id="notifXp">+0 XP</div>
-</div>
-
-<script>
-// CURSOR
-const cursor = document.getElementById('cursor');
-const cursorDot = document.getElementById('cursor-dot');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
-  cursorDot.style.left = e.clientX + 'px';
-  cursorDot.style.top = e.clientY + 'px';
-});
-document.addEventListener('mousedown', () => cursor.style.transform = 'translate(-50%,-50%) scale(0.8)');
-document.addEventListener('mouseup', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
-
-// CIRCUIT BACKGROUND
-const canvas = document.getElementById('circuitCanvas');
-const ctx = canvas.getContext('2d');
-let w, h, nodes = [], lines = [], particles = [];
-
-function resize() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
-}
-
-function initCircuit() {
-  nodes = [];
-  lines = [];
-  particles = [];
-  for (let i = 0; i < 60; i++) {
-    nodes.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+1, pulse: Math.random()*Math.PI*2 });
-  }
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i+1; j < nodes.length; j++) {
-      const d = Math.hypot(nodes[i].x-nodes[j].x, nodes[i].y-nodes[j].y);
-      if (d < 180) lines.push({ a: i, b: j, d });
+  <span class="cm">// The Archivist's record book</span>
+  <span class="kw">covergroup</span> <span class="cl">my_cg</span>;
+    cp_addr: <span class="kw">coverpoint</span> trans.addr {
+      bins low  = {[<span class="str">8'h00</span>:<span class="str">8'h3F</span>]};
+      bins mid  = {[<span class="str">8'h40</span>:<span class="str">8'hBF</span>]};
+      bins high = {[<span class="str">8'hC0</span>:<span class="str">8'hFF</span>]};
     }
+    cp_rw: <span class="kw">coverpoint</span> trans.rw;  <span class="cm">// Read/Write coverage</span>
+    <span class="cm">// Cross: all addr ranges × read/write</span>
+    cx_addr_rw: <span class="kw">cross</span> cp_addr, cp_rw;
+  <span class="kw">endgroup</span>
+
+  <span class="kw">function</span> <span class="kw">new</span>(...); <span class="kw">super</span>.new(...); my_cg = <span class="kw">new</span>; <span class="kw">endfunction</span>
+
+  <span class="kw">function</span> <span class="kw">void</span> <span class="fn">write</span>(<span class="cl">my_seq_item</span> t);
+    trans = t;
+    my_cg.sample();  <span class="cm">// The Archivist records!</span>
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span></div>
+      </div>`
+  };
+
+  const lessonHTML = lessonTemplates[realm.id] || `
+    <div class="lesson-header">
+      <div class="lesson-chapter">${realm.name}</div>
+      <div class="lesson-title">${realm.icon} ${realm.name}</div>
+      <p class="lesson-lore">Prepare for battle, brave architect!</p>
+    </div>`;
+
+  container.innerHTML = lessonHTML + `
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-epic" onclick="startQuiz()">⚔️ Enter Battle — Defeat the ${realm.monster.name}!</button>
+      <button class="btn-epic btn-secondary" onclick="showScreen('map')" style="font-size:0.9rem">← Back to Map</button>
+    </div>
+  `;
+}
+
+// ===== QUIZ =====
+function startQuiz() {
+  const realm = state.currentRealm;
+  state.currentQ = 0;
+  state.score = 0;
+  state.quizQuestions = [...realm.questions].sort(() => Math.random() - 0.5).slice(0, 5);
+
+  document.getElementById('quiz-realm-label').textContent = realm.name;
+  document.getElementById('quiz-title').textContent = `⚔️ Battle: ${realm.monster.name}`;
+  document.getElementById('monster-icon').textContent = realm.monster.icon;
+  document.getElementById('monster-name').textContent = realm.monster.name;
+  document.getElementById('hero-icon').textContent = realm.heroIcon;
+  document.getElementById('hero-name').textContent = realm.heroName;
+
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.quizQuestions[state.currentQ];
+  const total = state.quizQuestions.length;
+
+  document.getElementById('progress-label').textContent = `Question ${state.currentQ + 1} / ${total}`;
+  document.getElementById('score-label').textContent = `Score: ${state.score}`;
+  document.getElementById('progress-fill').style.width = `${(state.currentQ / total) * 100}%`;
+
+  const hp = Math.max(0, 100 - (state.currentQ / total) * 100);
+  document.getElementById('monster-hp').style.width = hp + '%';
+
+  document.getElementById('question-text').textContent = q.q;
+
+  const optContainer = document.getElementById('options-container');
+  optContainer.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = `${['A', 'B', 'C', 'D'][i]}. ${opt}`;
+    btn.addEventListener('click', () => selectAnswer(i, q.answer, q.feedback));
+    optContainer.appendChild(btn);
+  });
+
+  document.getElementById('feedback-box').classList.remove('visible');
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function selectAnswer(chosen, correct, feedback) {
+  const opts = document.querySelectorAll('.option-btn');
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === chosen && chosen !== correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('feedback-box');
+  const isCorrect = chosen === correct;
+
+  if (isCorrect) {
+    state.score++;
+    state.streak++;
+    fb.style.setProperty('--feedback-color', '#2ECC71');
+    fb.innerHTML = `✅ <strong>Correct!</strong> ${feedback}`;
+  } else {
+    state.streak = 0;
+    fb.style.setProperty('--feedback-color', '#DC143C');
+    fb.innerHTML = `❌ <strong>Not quite.</strong> ${feedback}`;
   }
-  for (let i = 0; i < 40; i++) {
-    const line = lines[Math.floor(Math.random()*lines.length)];
-    if (line) particles.push({ line: line, t: Math.random(), speed: (Math.random()*0.003+0.001)*(Math.random()<0.5?1:-1), color: Math.random()<0.5?'#00d4ff':'#b400ff' });
+  fb.classList.add('visible');
+  document.getElementById('next-btn').style.display = 'inline-block';
+
+  // Damage monster HP
+  if (isCorrect) {
+    const hpEl = document.getElementById('monster-hp');
+    const current = parseFloat(hpEl.style.width);
+    hpEl.style.width = Math.max(0, current - 20) + '%';
   }
 }
 
-function drawCircuit(ts) {
-  ctx.clearRect(0,0,w,h);
-
-  // Lines
-  lines.forEach(l => {
-    const a = nodes[l.a], b = nodes[l.b];
-    const alpha = Math.max(0, 0.12 - l.d/2000);
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    // L-shaped routing
-    ctx.lineTo(a.x, b.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = `rgba(0,180,220,${alpha})`;
-    ctx.lineWidth = 0.5;
-    ctx.stroke();
-  });
-
-  // Nodes
-  nodes.forEach((n, i) => {
-    n.pulse += 0.02;
-    const p = (Math.sin(n.pulse)+1)*0.5;
-    const color = i % 3 === 0 ? `rgba(0,212,255,${0.1+p*0.3})` : `rgba(180,0,255,${0.08+p*0.2})`;
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.r*(1+p*0.5), 0, Math.PI*2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    // Glow
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.r*3, 0, Math.PI*2);
-    ctx.fillStyle = color.replace(/[\d.]+\)$/, '0.05)');
-    ctx.fill();
-  });
-
-  // Particles (signals traveling along lines)
-  particles.forEach(p => {
-    p.t += p.speed;
-    if (p.t > 1) p.t = 0;
-    if (p.t < 0) p.t = 1;
-    const a = nodes[p.line.a], b = nodes[p.line.b];
-    // Follow L-path
-    let px, py;
-    if (p.t < 0.5) {
-      px = a.x;
-      py = a.y + (b.y - a.y) * (p.t*2);
-    } else {
-      px = a.x + (b.x - a.x) * ((p.t-0.5)*2);
-      py = b.y;
-    }
-    ctx.beginPath();
-    ctx.arc(px, py, 2, 0, Math.PI*2);
-    ctx.fillStyle = p.color;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(px, py, 5, 0, Math.PI*2);
-    ctx.fillStyle = p.color.replace('ff','33');
-    ctx.fill();
-  });
-
-  requestAnimationFrame(drawCircuit);
+function nextQuestion() {
+  state.currentQ++;
+  if (state.currentQ >= state.quizQuestions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
 }
 
-resize();
-initCircuit();
-drawCircuit();
-window.addEventListener('resize', () => { resize(); initCircuit(); });
+function showResults() {
+  const realm = state.currentRealm;
+  const total = state.quizQuestions.length;
+  const pct = Math.round((state.score / total) * 100);
+  const passed = pct >= 60;
 
-// COUNTER ANIMATION
-function animateCounters() {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const target = parseInt(el.dataset.count);
-    let current = 0;
-    const step = target / 60;
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = Math.floor(current) + (target > 10 ? '+' : '');
-      if (current >= target) clearInterval(timer);
-    }, 20);
-  });
-}
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); observer.disconnect(); }});
-}, { threshold: 0.3 });
-const statsBar = document.querySelector('.stats-bar');
-if (statsBar) observer.observe(statsBar);
+  let xpGained = state.score * 20;
+  if (pct === 100) xpGained += 50;
+  state.xp += xpGained;
 
-// NOTIFICATION
-let notifTimer;
-function showNotification(title, msg, xp) {
-  const notif = document.getElementById('notification');
-  document.getElementById('notifTitle').textContent = title;
-  document.getElementById('notifMsg').textContent = msg;
-  document.getElementById('notifXp').textContent = xp;
-  notif.classList.add('show');
-  clearTimeout(notifTimer);
-  notifTimer = setTimeout(() => notif.classList.remove('show'), 3500);
-}
-
-// CHAT
-const chatResponses = {
-  'uvm': "UVM (Universal Verification Methodology) provides a framework for reusable, structured testbenches. Key components: uvm_test, uvm_env, uvm_agent, uvm_driver, uvm_monitor, uvm_scoreboard. The factory pattern enables overriding components at runtime! 🏗️",
-  'systemverilog': "SystemVerilog extends Verilog with OOP, assertions, functional coverage, and constrained randomization. It's the industry standard for verification. Key additions: classes, interfaces, clocking blocks, SVA, covergroups! ⚡",
-  'assertion': "SVA assertions verify temporal behavior. Use `assert property` for checking, `cover property` for coverage. Key operators: ##1 (next cycle), |-> (overlapping implication), |=> (non-overlapping). Write them for protocols! 🎯",
-  'coverage': "Functional coverage measures verification completeness. Covergroups contain coverpoints and bins. Cross coverage checks combinations. 100% coverage is the goal before tapeout! 📊",
-  'apb': "APB (Advanced Peripheral Bus) is a simple AMBA protocol for low-bandwidth peripherals. 3 phases: IDLE → SETUP → ACCESS. Signals: PSEL, PENABLE, PWRITE, PADDR, PWDATA, PRDATA, PREADY! 📡",
-  'axi': "AXI4 has 5 channels: AW (write address), W (write data), B (write response), AR (read address), R (read data). Supports bursts, out-of-order transactions with ID tags, and QoS! 🌐",
-  'debug': "Debugging tips: 1) Check waveforms for glitches 2) Use $display/$monitor strategically 3) Check reset initialization 4) Verify interface connections 5) Use assertions to catch violations early! 🐛",
-  'interview': "Common interview questions: Explain UVM phasing, difference between task/function, how config_db works, what causes X-propagation, AXI handshake protocol, CDC techniques! 🎤",
-};
-
-function sendMessage() {
-  const input = document.getElementById('chatInput');
-  const msg = input.value.trim();
-  if (!msg) return;
-  const messages = document.getElementById('chatMessages');
-
-  const userMsg = document.createElement('div');
-  userMsg.className = 'msg msg-user';
-  userMsg.textContent = msg;
-  messages.appendChild(userMsg);
-
-  input.value = '';
-
-  const lower = msg.toLowerCase();
-  let response = "Great question! I'm analyzing your query... In semiconductor verification, understanding the fundamentals is key. Could you be more specific? Ask me about SystemVerilog, UVM, SVA, Functional Coverage, APB, AXI, debugging, or interview prep! 🔍";
-  for (const [key, val] of Object.entries(chatResponses)) {
-    if (lower.includes(key)) { response = val; break; }
+  if (passed) {
+    state.completedRealms.add(realm.id);
+    state.wins++;
   }
 
-  setTimeout(() => {
-    const aiMsg = document.createElement('div');
-    aiMsg.className = 'msg msg-arya';
-    aiMsg.textContent = response;
-    messages.appendChild(aiMsg);
-    messages.scrollTop = messages.scrollHeight;
-  }, 700);
+  const crown = document.getElementById('results-crown');
+  const title = document.getElementById('results-title');
+  const msg = document.getElementById('results-message');
+  const scoreEl = document.getElementById('results-score');
+  const xpEl = document.getElementById('xp-gained');
 
-  messages.scrollTop = messages.scrollHeight;
+  if (pct === 100) {
+    crown.textContent = '👑';
+    title.textContent = 'Legendary Victory!';
+    msg.textContent = `Perfect mastery of ${realm.name}! The ${realm.monster.name} has been utterly vanquished. Your name shall be etched in the UVM Kingdom chronicles for eternity!`;
+    scoreEl.className = 'results-score score-good';
+  } else if (pct >= 60) {
+    crown.textContent = '🏆';
+    title.textContent = 'Victory!';
+    msg.textContent = `The ${realm.monster.name} has been defeated! You may continue your conquest of the Kingdom. Study the Codex to perfect your mastery.`;
+    scoreEl.className = 'results-score score-mid';
+  } else {
+    crown.textContent = '🛡️';
+    title.textContent = 'Retreat & Regroup';
+    msg.textContent = `The ${realm.monster.name} repelled your attack! Study the lesson scrolls and return when you are stronger. The Kingdom demands excellence!`;
+    scoreEl.className = 'results-score score-low';
+  }
+
+  scoreEl.textContent = `${state.score}/${total}`;
+  xpEl.textContent = `+${xpGained} XP Earned`;
+
+  showScreen('results');
+  updateHUD();
 }
 
-document.getElementById('chatInput').addEventListener('keypress', e => {
-  if (e.key === 'Enter') sendMessage();
-});
+function retryRealm() {
+  if (state.currentRealm) {
+    enterRealm(state.currentRealm);
+  }
+}
 
-// Welcome notification
-setTimeout(() => showNotification('⚡ WELCOME TO SILICONVERSE', 'Begin your Verification Odyssey!', 'START YOUR JOURNEY'), 1500);
+// ===== NOTIFICATIONS =====
+function notify(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ===== INIT =====
+updateHUD();
 </script>
 </body>
 </html>
